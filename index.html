@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>ABSENSI PIC • TELKOMSEL NOP MALANG</title>
+  <style>
+    :root {
+      --bg-overlay: linear-gradient(165deg, rgba(69, 10, 10, 0.94) 0%, rgba(127, 29, 29, 0.90) 42%, rgba(15, 23, 42, 0.97) 100%);
+      --btn-gradient: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      --btn-shadow: rgba(239, 68, 68, 0.38);
+      --status-color: #fbbf24;
+      --accent-border: rgba(248, 113, 113, 0.35);
+    }
+
+    body.checked-in {
+      --bg-overlay: linear-gradient(165deg, rgba(2, 44, 34, 0.94) 0%, rgba(6, 95, 70, 0.90) 42%, rgba(15, 23, 42, 0.97) 100%);
+      --btn-gradient: linear-gradient(135deg, #10b981 0%, #047857 100%);
+      --btn-shadow: rgba(16, 185, 129, 0.38);
+      --status-color: #34d399;
+      --accent-border: rgba(52, 211, 153, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #120408;
+      background-image:
+        var(--bg-overlay),
+        radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+      transition: background 0.45s ease;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Siluet menara telekomunikasi halus di latar belakang */
+    .tower-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.11;
+      z-index: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-wrap {
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 12px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    .subtitle {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-top: 4px;
+      margin-bottom: 18px;
+      letter-spacing: 0.8px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .perm-banner {
+      display: none;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #fef3c7;
+      backdrop-filter: blur(10px);
+    }
+
+    .perm-banner button {
+      margin-top: 9px;
+      width: 100%;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 10px;
+      background: #f59e0b;
+      color: #111827;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--accent-border);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: left;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+      transition: border-color 0.4s ease;
+    }
+
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      letter-spacing: 0.6px;
+      margin-top: 14px;
+    }
+
+    .label:first-child {
+      margin-top: 0;
+    }
+
+    .value-main {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .dev-badge {
+      display: none;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #7dd3fc;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    select, input[type="password"] {
+      width: 100%;
+      height: 46px;
+      margin-top: 6px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.82);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    select:focus, input[type="password"]:focus {
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    input[type="password"] {
+      letter-spacing: 5px;
+    }
+
+    .device-info {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 5px;
+    }
+
+    .status-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--status-color);
+      margin-top: 5px;
+      line-height: 1.4;
+      transition: color 0.3s ease;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 55px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 999px;
+      background: var(--btn-gradient);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 24px var(--btn-shadow);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* Tombol OFF terkunci: HANYA tampil untuk Andreana YP & Hendra Catur */
+    .btn-dev-off {
+      display: none;
+      width: 100%;
+      height: 46px;
+      margin-top: 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 113, 113, 0.65);
+      background: rgba(127, 29, 29, 0.60);
+      color: #fecaca;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+    }
+
+    .btn-dev-off:active {
+      transform: scale(0.98);
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.45;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 99;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Siluet Menara -->
+  <div class="tower-bg">
+    <svg width="360" height="520" viewBox="0 0 360 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M180 30L110 510M180 30L250 510M135 160H225M122 260H238M112 370H248M135 160L238 260M225 160L122 260M122 260L248 370M238 260L112 370M112 370L250 510M248 370L110 510" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="180" cy="30" r="8" fill="white"/>
+      <path d="M145 25C165 8 195 8 215 25M128 12C158 -12 202 -12 232 12" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="container">
+    <!-- Logo Telkomsel Emblem -->
+    <div class="logo-wrap">
+      <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 12L48 22L52 42L24 54L12 34L18 12Z" fill="#EF4444" fill-opacity="0.92"/>
+        <path d="M24 18L44 25L46 39L27 47L19 33L24 18Z" fill="#FFFFFF" fill-opacity="0.95"/>
+        <path d="M27 25H39V29H35V41H31V29H27V25Z" fill="#B91C1C"/>
+      </svg>
+    </div>
+
+    <h1>ABSENSI PIC</h1>
+    <div class="subtitle">TELKOMSEL • NOP MALANG</div>
+
+    <!-- Banner Peringatan Izin Latar Belakang / Baterai -->
+    <div id="permBanner" class="perm-banner">
+      <div>⚠️ Agar lokasi tetap terkirim saat layar mati, pastikan izin lokasi <b>Sepanjang waktu</b> dan <b>Bebas Optimasi Baterai</b> aktif.</div>
+      <button type="button" onclick="fixPermissions()">Perbaiki Pengaturan HP</button>
+    </div>
+
+    <!-- Kartu Utama -->
+    <div class="card">
+      <div id="labelPic" class="label">NAMA PIC</div>
+
+      <!-- Tampilan Terkunci (Setelah Perangkat Terikat) -->
+      <div id="picLockedBox" class="value-main" style="display:none;">
+        <span id="picLockedText">-</span>
+        <span id="devBadge" class="dev-badge">DEVELOPER</span>
+      </div>
+
+      <!-- Dropdown Pilihan Nama (Saat Perangkat Belum Terikat) -->
+      <select id="spPic" onchange="onSelectPicChange()"></select>
+
+      <div id="deviceInfo" class="device-info">🔒 Memeriksa identitas perangkat...</div>
+
+      <div class="label">CLUSTER TUGAS</div>
+      <div id="tvCluster" class="value-main">-</div>
+
+      <div class="label">PIN KEAMANAN (4 ANGKA TERAKHIR NO. HP)</div>
+      <input
+        id="etPin"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        placeholder="•••• (4 digit terakhir HP)"
+        autocomplete="off"
+      />
+
+      <div class="label">STATUS KEHADIRAN</div>
+      <div id="tvStatus" class="status-text">Belum Check-In Hari Ini</div>
+    </div>
+
+    <button id="btnCheckIn" type="button" class="btn-primary" onclick="handleCheckIn()">
+      CHECK-IN ABSEN
+    </button>
+
+    <!-- Tombol OFF Khusus Developer (Andreana YP & Hendra Catur) -->
+    <button id="btnDevOff" type="button" class="btn-dev-off" onclick="handleDevOff()">
+      🛑 DEVELOPER: MATIKAN TRACKING (OFF)
+    </button>
+
+    <div class="footer-note">
+      Cukup tekan Check-In satu kali saat mulai bertugas. Aplikasi dapat ditutup setelah status Hadir muncul.
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz0SB_Q48deAGm900wCgT9tPpj8shae4Gez060446snTbNSvFfHRZ9U3EUth4RaCw6C/exec";
+    const DEVELOPER_NAMES = ["andreana yp", "hendra catur"];
+
+    const FALLBACK_TEAM = [
+      { pic: "Andreana YP", cluster: "NOP Lead" },
+      { pic: "Kurniawan Priandono", cluster: "Officer" },
+      { pic: "Gani Shiputra", cluster: "Officer" },
+      { pic: "Hendra Catur", cluster: "Officer" },
+      { pic: "Zudi Sulikno", cluster: "FOP BLITAR" },
+      { pic: "Imron Rosadi", cluster: "FOP BLITAR" },
+      { pic: "Syahroni Muhammad K", cluster: "MS BLITAR" },
+      { pic: "Isadana Indah Setyawan", cluster: "MS BLITAR" },
+      { pic: "Mochamad Fitrul Hakim", cluster: "FOP BATU" },
+      { pic: "Erick Eka NS", cluster: "FOP BATU" },
+      { pic: "Suliswanto", cluster: "FOP BATU" },
+      { pic: "Bustom Khoironi", cluster: "FOP BATU" },
+      { pic: "Fendi Anggriawan", cluster: "MS BATU" },
+      { pic: "Tommy", cluster: "MS BATU" },
+      { pic: "Zainal Syamsudin", cluster: "FOP KEPANJEN" },
+      { pic: "Akhmad Afandi Pianto", cluster: "FOP KEPANJEN" },
+      { pic: "Junaidi Anwar", cluster: "FOP KEPANJEN" },
+      { pic: "Adi Sunaryo", cluster: "FOP KEPANJEN" },
+      { pic: "Teguh Priyanto", cluster: "MS KEPANJEN" },
+      { pic: "Eri Dwi Prima", cluster: "MS KEPANJEN" },
+      { pic: "Bendri Irawan", cluster: "FOP MALANG" },
+      { pic: "Ahmad Robih", cluster: "FOP MALANG" },
+      { pic: "Nugraha D Pratama", cluster: "FOP MALANG" },
+      { pic: "Sukirno", cluster: "FOP MALANG" },
+      { pic: "Adi Candra Kurniawan", cluster: "MS MALANG" },
+      { pic: "Suprianto", cluster: "FOP TULUNGAGUNG" },
+      { pic: "Krisna Fario", cluster: "MS TULUNGAGUNG" },
+      { pic: "Arrio Tri Handoko", cluster: "FOP TULUNGAGUNG" },
+      { pic: "Moch Arif Baidowi", cluster: "MS TULUNGAGUNG" },
+      { pic: "Fandi Cahyo Hudo H", cluster: "FOP TUREN" },
+      { pic: "Ahmad Fauzi", cluster: "FOP TUREN" },
+      { pic: "Agit Asturi", cluster: "FOP TUREN" },
+      { pic: "Heri Susanto", cluster: "FOP TUREN" },
+      { pic: "Moch Marselino Lutfi", cluster: "MS TUREN" },
+      { pic: "Dwi Nurcahyono", cluster: "MS TUREN" }
+    ];
+
+    let appState = {
+      isLocked: false,
+      picName: "Andreana YP",
+      cluster: "NOP Lead",
+      shortDeviceId: "WEB-PREVIEW",
+      isDailyCheckedIn: false,
+      statusText: "Belum Check-In Hari Ini",
+      team: FALLBACK_TEAM
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function isDeveloperAccount(name) {
+      return DEVELOPER_NAMES.includes(String(name || "").trim().toLowerCase());
+    }
+
+    function updateDeveloperVisibility(picName) {
+      const isDev = isDeveloperAccount(picName);
+      document.getElementById("btnDevOff").style.display = isDev ? "block" : "none";
+      document.getElementById("devBadge").style.display = isDev ? "inline-block" : "none";
+    }
+
+    function renderState(incomingState) {
+      appState = Object.assign({}, appState, incomingState || {});
+      const picLockedBox = document.getElementById("picLockedBox");
+      const spPic = document.getElementById("spPic");
+      const labelPic = document.getElementById("labelPic");
+      const deviceInfo = document.getElementById("deviceInfo");
+      const tvCluster = document.getElementById("tvCluster");
+      const etPin = document.getElementById("etPin");
+      const tvStatus = document.getElementById("tvStatus");
+      const btnCheckIn = document.getElementById("btnCheckIn");
+      const permBanner = document.getElementById("permBanner");
+
+      if (appState.savedPin && !etPin.value) {
+        etPin.value = appState.savedPin;
+      }
+
+      const isNative = Boolean(window.AndroidBridge);
+      const needPerm = isNative && appState.hasFgLocation &&
+        (!appState.hasBgLocation || !appState.isBatteryIgnored || !appState.isGpsEnabled);
+      permBanner.style.display = needPerm ? "block" : "none";
+
+      let activePic = appState.picName || "";
+      const team = (Array.isArray(appState.team) && appState.team.length > 0) ? appState.team : FALLBACK_TEAM;
+
+      if (appState.isLocked && activePic) {
+        labelPic.textContent = "NAMA PIC (SELAMAT BEKERJA)";
+        picLockedBox.style.display = "flex";
+        spPic.style.display = "none";
+        document.getElementById("picLockedText").textContent = activePic;
+        deviceInfo.textContent = "ID Perangkat: " + (appState.shortDeviceId || "-");
+        tvCluster.textContent = appState.cluster || "-";
+      } else {
+        labelPic.textContent = "PILIH NAMA PIC (" + team.length + " TIM)";
+        picLockedBox.style.display = "none";
+        spPic.style.display = "block";
+
+        const currentSignature = Array.from(spPic.options).map(o => o.value).join("|");
+        const nextSignature = team.map(m => m.pic).join("|");
+        if (currentSignature !== nextSignature) {
+          spPic.innerHTML = "";
+          team.forEach(m => {
+            const opt = document.createElement("option");
+            opt.value = m.pic;
+            opt.textContent = m.pic;
+            spPic.appendChild(opt);
+          });
+        }
+
+        if (activePic && team.some(m => m.pic.toLowerCase() === activePic.toLowerCase())) {
+          const exactMatch = team.find(m => m.pic.toLowerCase() === activePic.toLowerCase());
+          spPic.value = exactMatch.pic;
+        }
+
+        const selectedMember = team.find(m => m.pic.toLowerCase() === (spPic.value || "").toLowerCase()) || team[0];
+        if (selectedMember) {
+          activePic = selectedMember.pic;
+          spPic.value = activePic;
+          tvCluster.textContent = selectedMember.cluster || "-";
+        }
+        deviceInfo.textContent = "🔓 Belum terikat • Terkunci otomatis saat Check-In (" + (appState.shortDeviceId || "-") + ")";
+      }
+
+      updateDeveloperVisibility(activePic);
+
+      tvStatus.textContent = appState.statusText || "Belum Check-In Hari Ini";
+      if (appState.isDailyCheckedIn) {
+        document.body.classList.add("checked-in");
+        btnCheckIn.textContent = "✅ ABSENSI BERHASIL TERKIRIM";
+      } else {
+        document.body.classList.remove("checked-in");
+        btnCheckIn.textContent = "CHECK-IN ABSEN";
+      }
+    }
+
+    function onSelectPicChange() {
+      const pic = document.getElementById("spPic").value;
+      updateDeveloperVisibility(pic);
+
+      if (window.AndroidBridge && window.AndroidBridge.selectManualPic) {
+        try {
+          const updated = JSON.parse(window.AndroidBridge.selectManualPic(pic));
+          renderState(updated);
+          return;
+        } catch (e) {}
+      }
+
+      const team = (Array.isArray(appState.team) && appState.team.length > 0) ? appState.team : FALLBACK_TEAM;
+      const found = team.find(m => m.pic.toLowerCase() === pic.toLowerCase());
+      renderState({
+        picName: pic,
+        cluster: found ? found.cluster : "-"
+      });
+    }
+
+    function handleCheckIn() {
+      const pic = appState.isLocked ? appState.picName : document.getElementById("spPic").value;
+      const pin = document.getElementById("etPin").value.trim();
+
+      if (!pic) {
+        showToast("Pilih nama PIC terlebih dahulu.");
+        return;
+      }
+      if (!/^\d{4}$/.test(pin)) {
+        showToast("Isi PIN 4 angka terakhir nomor telepon.");
+        document.getElementById("etPin").focus();
+        return;
+      }
+
+      if (window.AndroidBridge && window.AndroidBridge.submitCheckIn) {
+        window.AndroidBridge.submitCheckIn(pic, pin);
+      } else {
+        showToast("Gunakan aplikasi Android Absensi PIC untuk Check-In GPS.");
+      }
+    }
+
+    function handleDevOff() {
+      const pic = appState.isLocked ? appState.picName : document.getElementById("spPic").value;
+      const pin = document.getElementById("etPin").value.trim();
+
+      if (!isDeveloperAccount(pic)) return;
+
+      if (confirm("Konfirmasi Developer: Hentikan pelacakan GPS & kosongkan posisi di server untuk " + pic + "?")) {
+        if (window.AndroidBridge && window.AndroidBridge.submitManualOff) {
+          window.AndroidBridge.submitManualOff(pic, pin);
+        } else {
+          showToast("Perintah OFF hanya aktif di aplikasi Android.");
+        }
+      }
+    }
+
+    function fixPermissions() {
+      if (window.AndroidBridge && window.AndroidBridge.requestFixPermissions) {
+        window.AndroidBridge.requestFixPermissions();
+      }
+    }
+
+    // Dipanggil langsung oleh MainActivity.kt saat status GPS/server berubah
+    window.onNativeStateUpdate = function(newState) {
+      renderState(newState);
+    };
+
+    // Jika dibuka di browser biasa (non-APK), tarik daftar tim langsung dari GAS untuk preview
+    async function fetchTeamPreviewFromGas() {
+      try {
+        const res = await fetch(GAS_WEB_APP_URL + "?action=getteam", { method: "GET" });
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.team) && data.team.length > 0) {
+          renderState({ team: data.team });
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.AndroidBridge && window.AndroidBridge.getInitialStateJson) {
+        try {
+          const initial = JSON.parse(window.AndroidBridge.getInitialStateJson());
+          renderState(initial);
+          return;
+        } catch (e) {}
+      }
+      renderState(appState);
+      fetchTeamPreviewFromGas();
+    });
+  </script>
+</body>
+</html>
