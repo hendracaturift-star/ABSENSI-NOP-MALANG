@@ -9,7 +9,7 @@
   <title>ABSENSI PIC • TELKOMSEL NOP MALANG</title>
   <style>
     :root {
-      --bg-overlay: linear-gradient(165deg, rgba(69, 10, 10, 0.94) 0%, rgba(127, 29, 29, 0.90) 42%, rgba(15, 23, 42, 0.97) 100%);
+      --bg-overlay: linear-gradient(165deg, rgba(69, 10, 10, 0.82) 0%, rgba(127, 29, 29, 0.78) 45%, rgba(15, 23, 42, 0.92) 100%);
       --btn-gradient: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
       --btn-shadow: rgba(239, 68, 68, 0.38);
       --status-color: #fbbf24;
@@ -17,7 +17,7 @@
     }
 
     body.checked-in {
-      --bg-overlay: linear-gradient(165deg, rgba(2, 44, 34, 0.94) 0%, rgba(6, 95, 70, 0.90) 42%, rgba(15, 23, 42, 0.97) 100%);
+      --bg-overlay: linear-gradient(165deg, rgba(2, 44, 34, 0.82) 0%, rgba(6, 95, 70, 0.78) 45%, rgba(15, 23, 42, 0.92) 100%);
       --btn-gradient: linear-gradient(135deg, #10b981 0%, #047857 100%);
       --btn-shadow: rgba(16, 185, 129, 0.38);
       --status-color: #34d399;
@@ -35,76 +35,77 @@
     body {
       min-height: 100vh;
       background-color: #120408;
-      background-image:
-        var(--bg-overlay),
-        radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
       color: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 24px 20px;
-      transition: background 0.45s ease;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* Siluet menara telekomunikasi halus di latar belakang */
-    .tower-bg {
+    /* Layer 1: Foto Menara Asli Full Layar */
+    .bg-tower-photo {
       position: fixed;
       inset: 0;
-      pointer-events: none;
-      opacity: 0.11;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
       z-index: 0;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
+      pointer-events: none;
     }
 
+    /* Layer 2: Overlay Gradasi Merah -> Hijau Emerald */
+    .bg-gradient-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-overlay);
+      z-index: 1;
+      pointer-events: none;
+      transition: background 0.45s ease;
+    }
+
+    /* Layer 3: Konten Utama */
     .container {
       width: 100%;
       max-width: 420px;
       text-align: center;
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
 
-    .logo-wrap {
-      width: 86px;
-      height: 86px;
-      margin: 0 auto 12px;
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.10);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    .logo-img {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 10px;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
     }
 
     h1 {
       font-size: 24px;
       font-weight: 800;
       letter-spacing: 1.2px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
     }
 
     .subtitle {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       color: #e2e8f0;
-      margin-top: 4px;
+      margin-top: 3px;
       margin-bottom: 18px;
       letter-spacing: 0.8px;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
     }
 
     .perm-banner {
       display: none;
-      background: rgba(245, 158, 11, 0.18);
-      border: 1px solid rgba(251, 191, 36, 0.55);
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.6);
       border-radius: 16px;
       padding: 12px 14px;
       margin-bottom: 14px;
@@ -129,14 +130,14 @@
     }
 
     .card {
-      background: rgba(15, 23, 42, 0.56);
+      background: rgba(15, 23, 42, 0.58);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--accent-border);
       border-radius: 22px;
       padding: 20px;
       text-align: left;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
       transition: border-color 0.4s ease;
     }
 
@@ -233,7 +234,6 @@
       transform: scale(0.98);
     }
 
-    /* Tombol OFF terkunci: HANYA tampil untuk Andreana YP & Hendra Catur */
     .btn-dev-off {
       display: none;
       width: 100%;
@@ -241,7 +241,7 @@
       margin-top: 12px;
       border-radius: 999px;
       border: 1px solid rgba(248, 113, 113, 0.65);
-      background: rgba(127, 29, 29, 0.60);
+      background: rgba(127, 29, 29, 0.65);
       color: #fecaca;
       font-size: 12.5px;
       font-weight: 800;
@@ -258,7 +258,7 @@
       font-size: 11px;
       color: #cbd5e1;
       line-height: 1.45;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
     }
 
     .toast {
@@ -288,45 +288,45 @@
   </style>
 </head>
 <body>
-  <!-- Background Siluet Menara -->
-  <div class="tower-bg">
-    <svg width="360" height="520" viewBox="0 0 360 520" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M180 30L110 510M180 30L250 510M135 160H225M122 260H238M112 370H248M135 160L238 260M225 160L122 260M122 260L248 370M238 260L112 370M112 370L250 510M248 370L110 510" stroke="white" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="180" cy="30" r="8" fill="white"/>
-      <path d="M145 25C165 8 195 8 215 25M128 12C158 -12 202 -12 232 12" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>
-  </div>
+  <!-- Layer 1: Foto Menara Asli (otomatis cek .jpg / .png / .webp) -->
+  <img
+    id="imgTowerBg"
+    class="bg-tower-photo"
+    src="./bg_tower_photo.jpg"
+    alt=""
+    onerror="tryNextExt(this, 'bg_tower_photo', ['png', 'webp'])"
+  />
 
+  <!-- Layer 2: Overlay Gradasi Merah -> Hijau -->
+  <div class="bg-gradient-overlay"></div>
+
+  <!-- Layer 3: Konten Utama -->
   <div class="container">
-    <!-- Logo Telkomsel Emblem -->
-    <div class="logo-wrap">
-      <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M18 12L48 22L52 42L24 54L12 34L18 12Z" fill="#EF4444" fill-opacity="0.92"/>
-        <path d="M24 18L44 25L46 39L27 47L19 33L24 18Z" fill="#FFFFFF" fill-opacity="0.95"/>
-        <path d="M27 25H39V29H35V41H31V29H27V25Z" fill="#B91C1C"/>
-      </svg>
-    </div>
+    <!-- Logo Telkomsel Asli (otomatis cek .png / .webp / .jpg) -->
+    <img
+      id="imgLogoTsel"
+      class="logo-img"
+      src="./ic_logo_telkomsel.png"
+      alt="Telkomsel"
+      onerror="tryNextExt(this, 'ic_logo_telkomsel', ['webp', 'jpg'])"
+    />
 
     <h1>ABSENSI PIC</h1>
     <div class="subtitle">TELKOMSEL • NOP MALANG</div>
 
-    <!-- Banner Peringatan Izin Latar Belakang / Baterai -->
     <div id="permBanner" class="perm-banner">
       <div>⚠️ Agar lokasi tetap terkirim saat layar mati, pastikan izin lokasi <b>Sepanjang waktu</b> dan <b>Bebas Optimasi Baterai</b> aktif.</div>
       <button type="button" onclick="fixPermissions()">Perbaiki Pengaturan HP</button>
     </div>
 
-    <!-- Kartu Utama -->
     <div class="card">
       <div id="labelPic" class="label">NAMA PIC</div>
 
-      <!-- Tampilan Terkunci (Setelah Perangkat Terikat) -->
       <div id="picLockedBox" class="value-main" style="display:none;">
         <span id="picLockedText">-</span>
         <span id="devBadge" class="dev-badge">DEVELOPER</span>
       </div>
 
-      <!-- Dropdown Pilihan Nama (Saat Perangkat Belum Terikat) -->
       <select id="spPic" onchange="onSelectPicChange()"></select>
 
       <div id="deviceInfo" class="device-info">🔒 Memeriksa identitas perangkat...</div>
@@ -365,6 +365,19 @@
   <div id="toast" class="toast"></div>
 
   <script>
+    // Otomatis mencoba ekstensi gambar berikutnya jika ekstensi pertama tidak ditemukan
+    function tryNextExt(imgEl, baseName, remainingExts) {
+      if (!remainingExts || remainingExts.length === 0) {
+        imgEl.style.display = "none";
+        return;
+      }
+      const nextExt = remainingExts.shift();
+      imgEl.onerror = function() {
+        tryNextExt(imgEl, baseName, remainingExts);
+      };
+      imgEl.src = "./" + baseName + "." + nextExt;
+    }
+
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz0SB_Q48deAGm900wCgT9tPpj8shae4Gez060446snTbNSvFfHRZ9U3EUth4RaCw6C/exec";
     const DEVELOPER_NAMES = ["andreana yp", "hendra catur"];
 
@@ -570,12 +583,10 @@
       }
     }
 
-    // Dipanggil langsung oleh MainActivity.kt saat status GPS/server berubah
     window.onNativeStateUpdate = function(newState) {
       renderState(newState);
     };
 
-    // Jika dibuka di browser biasa (non-APK), tarik daftar tim langsung dari GAS untuk preview
     async function fetchTeamPreviewFromGas() {
       try {
         const res = await fetch(GAS_WEB_APP_URL + "?action=getteam", { method: "GET" });
