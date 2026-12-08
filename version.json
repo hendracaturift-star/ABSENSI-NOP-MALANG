@@ -1,7 +1,7 @@
 {
-  "versionCode": 11,
-  "versionName": "6.5",
+  "versionCode": 12,
+  "versionName": "6.6",
   "apkUrl": "https://hendracaturift-star.github.io/ABSENSI-NOP-MALANG/Absensi-PIC.apk",
-  "notes": "Perbaikan bangun otomatis 5 menit di latar belakang (Infinix & Android 12+).",
-  "forceUpdate": false
+  "notes": "Wajib izin lokasi sepanjang waktu & baterai tidak dibatasi, serta penguatan bangun otomatis 5 menit.",
+  "forceUpdate": true
 }
