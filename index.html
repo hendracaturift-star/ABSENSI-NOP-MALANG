@@ -369,11 +369,6 @@
     <h1>ABSENSI PIC</h1>
     <div class="subtitle">TELKOMSEL • NOP MALANG</div>
 
-    <div id="permBanner" class="perm-banner">
-      <div>⚠️ Agar lokasi tetap terkirim saat layar mati, pastikan izin lokasi <b>Sepanjang waktu</b> dan <b>Bebas Optimasi Baterai</b> aktif.</div>
-      <button type="button" onclick="fixPermissions()">Perbaiki Pengaturan HP</button>
-    </div>
-
     <div class="card">
       <div id="labelPic" class="label">NAMA PIC</div>
 
@@ -526,16 +521,9 @@
       const etPin = document.getElementById("etPin");
       const tvStatus = document.getElementById("tvStatus");
       const btnCheckIn = document.getElementById("btnCheckIn");
-      const permBanner = document.getElementById("permBanner");
-
       if (appState.savedPin && !etPin.value) {
         etPin.value = appState.savedPin;
       }
-
-      const isNative = Boolean(window.AndroidBridge);
-      const needPerm = isNative && appState.hasFgLocation &&
-        (!appState.hasBgLocation || !appState.isBatteryIgnored || !appState.isGpsEnabled);
-      permBanner.style.display = needPerm ? "block" : "none";
 
       let activePic = appState.picName || "";
       const team = (Array.isArray(appState.team) && appState.team.length > 0) ? appState.team : FALLBACK_TEAM;
