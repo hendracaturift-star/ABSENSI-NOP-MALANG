@@ -1,7 +1,7 @@
 {
-  "versionCode": 12,
-  "versionName": "6.6",
+  "versionCode": 15,
+  "versionName": "6.9",
   "apkUrl": "https://hendracaturift-star.github.io/ABSENSI-NOP-MALANG/Absensi-PIC.apk",
-  "notes": "Wajib izin lokasi sepanjang waktu & baterai tidak dibatasi, serta penguatan bangun otomatis 5 menit.",
-  "forceUpdate": true
+  "forceUpdate": true,
+  "notes": "Pembaruan v6.9: Reset otomatis status & sesi harian saat berganti hari (lewat 00:00 WIB) agar tidak tertahan status Hadir lintas hari + pengingat jam 08:00 WIB v6.8 & GPS tahan sleep v6.7."
 }
