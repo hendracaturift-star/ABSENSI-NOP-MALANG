@@ -1,7 +1,7 @@
 {
-  "versionCode": 15,
-  "versionName": "6.9",
+  "versionCode": 16,
+  "versionName": "6.10",
   "apkUrl": "https://hendracaturift-star.github.io/ABSENSI-NOP-MALANG/Absensi-PIC.apk",
   "forceUpdate": true,
-  "notes": "Pembaruan v6.9: Reset otomatis status & sesi harian saat berganti hari (lewat 00:00 WIB) agar tidak tertahan status Hadir lintas hari + pengingat jam 08:00 WIB v6.8 & GPS tahan sleep v6.7."
+  "notes": "Pembaruan v6.10: Build Release APK resmi reset status otomatis lewat jam 00:00 WIB, popup pengingat wajib Check-In mulai jam 08:00 WIB (kecuali posisi OFF)."
 }
