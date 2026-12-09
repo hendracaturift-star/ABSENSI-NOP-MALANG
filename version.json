@@ -1,7 +1,7 @@
 {
-  "versionCode": 18,
-  "versionName": "6.12",
+  "versionCode": 19,
+  "versionName": "6.13",
   "apkUrl": "https://hendracaturift-star.github.io/ABSENSI-NOP-MALANG/Absensi-PIC.apk",
   "forceUpdate": true,
-  "notes": "Pembaruan v6.12: Perbaikan Check-In, dan pengingat jam 08:00 WIB."
+  "notes": "Pembaruan v6.13: Pelaporan otomatis versi aplikasi , reset harian jam 00:00 WIB, dan pengingat Check-In jam 08:00 WIB."
 }
