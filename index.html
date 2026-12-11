@@ -9,7 +9,7 @@
   <title>ABSENSI PIC • TELKOMSEL NOP MALANG</title>
   <style>
     :root {
-      --bg-overlay: linear-gradient(165deg, rgba(69, 10, 10, 0.82) 0%, rgba(127, 29, 29, 0.78) 45%, rgba(15, 23, 42, 0.92) 100%);
+      --bg-overlay: linear-gradient(165deg, rgba(69, 10, 10, 0.80) 0%, rgba(127, 29, 29, 0.76) 45%, rgba(15, 23, 42, 0.92) 100%);
       --btn-gradient: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
       --btn-shadow: rgba(239, 68, 68, 0.38);
       --status-color: #fbbf24;
@@ -17,7 +17,7 @@
     }
 
     body.checked-in {
-      --bg-overlay: linear-gradient(165deg, rgba(2, 44, 34, 0.82) 0%, rgba(6, 95, 70, 0.78) 45%, rgba(15, 23, 42, 0.92) 100%);
+      --bg-overlay: linear-gradient(165deg, rgba(2, 44, 34, 0.80) 0%, rgba(6, 95, 70, 0.76) 45%, rgba(15, 23, 42, 0.92) 100%);
       --btn-gradient: linear-gradient(135deg, #10b981 0%, #047857 100%);
       --btn-shadow: rgba(16, 185, 129, 0.38);
       --status-color: #34d399;
@@ -57,6 +57,25 @@
       pointer-events: none;
     }
 
+    /* Fallback Background Menara BTS jika file gambar lokal belum tersedia */
+    .bg-tower-fallback {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      display: none;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.14) 0%, transparent 52%),
+        linear-gradient(180deg, #1e293b 0%, #0f172a 65%, #020617 100%);
+    }
+
+    .bg-tower-fallback svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.36;
+    }
+
     /* Layer 2: Overlay Gradasi Merah -> Hijau Emerald */
     .bg-gradient-overlay {
       position: fixed;
@@ -88,11 +107,26 @@
       transition: transform 0.15s ease;
     }
 
-    .logo-img.logo-dev-active {
+    .logo-fallback {
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 12px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.15s ease;
+    }
+
+    .logo-img.logo-dev-active,
+    .logo-fallback.logo-dev-active {
       cursor: pointer;
     }
 
-    .logo-img.logo-dev-active:active {
+    .logo-img.logo-dev-active:active,
+    .logo-fallback.logo-dev-active:active {
       transform: scale(0.94);
     }
 
@@ -113,33 +147,6 @@
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
     }
 
-    .perm-banner {
-      display: none;
-      background: rgba(245, 158, 11, 0.22);
-      border: 1px solid rgba(251, 191, 36, 0.6);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      text-align: left;
-      font-size: 12px;
-      line-height: 1.45;
-      color: #fef3c7;
-      backdrop-filter: blur(10px);
-    }
-
-    .perm-banner button {
-      margin-top: 9px;
-      width: 100%;
-      padding: 9px 12px;
-      border: none;
-      border-radius: 10px;
-      background: #f59e0b;
-      color: #111827;
-      font-weight: 800;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
     .card {
       background: rgba(15, 23, 42, 0.58);
       backdrop-filter: blur(16px);
@@ -152,6 +159,13 @@
       transition: border-color 0.4s ease;
     }
 
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+
     .label {
       font-size: 11px;
       font-weight: 700;
@@ -160,8 +174,24 @@
       margin-top: 14px;
     }
 
-    .label:first-child {
+    .label:first-child,
+    .label-row .label {
       margin-top: 0;
+    }
+
+    .btn-mini-refresh {
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .btn-mini-refresh:active {
+      transform: scale(0.95);
     }
 
     .value-main {
@@ -175,7 +205,47 @@
       gap: 6px;
     }
 
-    select, input[type="password"] {
+    .cluster-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+    }
+
+    /* Kotak informasi beku (Class Site) */
+    .frozen-box {
+      width: 100%;
+      min-height: 42px;
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(2, 6, 23, 0.52);
+      color: #e2e8f0;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .frozen-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #94a3b8;
+      background: rgba(148, 163, 184, 0.14);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    select,
+    input[type="password"],
+    input[type="text"] {
       width: 100%;
       height: 46px;
       margin-top: 6px;
@@ -184,14 +254,21 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(15, 23, 42, 0.82);
       color: #ffffff;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       outline: none;
       transition: border-color 0.2s ease;
     }
 
-    select:focus, input[type="password"]:focus {
+    select:focus,
+    input[type="password"]:focus,
+    input[type="text"]:focus {
       border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    select option:disabled {
+      color: #94a3b8;
+      background: #0f172a;
     }
 
     input[type="password"] {
@@ -205,7 +282,7 @@
     }
 
     .status-text {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--status-color);
       margin-top: 5px;
@@ -213,10 +290,20 @@
       transition: color 0.3s ease;
     }
 
+    .last-update-info {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      font-weight: 600;
+      color: #a7f3d0;
+      line-height: 1.45;
+    }
+
     .btn-primary {
       width: 100%;
       height: 55px;
-      margin-top: 20px;
+      margin-top: 18px;
       border: none;
       border-radius: 999px;
       background: var(--btn-gradient);
@@ -226,11 +313,43 @@
       letter-spacing: 0.5px;
       box-shadow: 0 10px 24px var(--btn-shadow);
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.4s ease, box-shadow 0.4s ease;
+      transition: transform 0.15s ease, background 0.4s ease, box-shadow 0.4s ease, opacity 0.2s ease;
     }
 
     .btn-primary:active {
       transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Tombol Selesai */
+    .btn-finish {
+      width: 100%;
+      height: 46px;
+      margin-top: 10px;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 999px;
+      background: rgba(180, 83, 9, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #fde68a;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.25s ease, opacity 0.2s ease;
+    }
+
+    .btn-finish:active {
+      transform: scale(0.98);
+    }
+
+    .btn-finish:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     .footer-note {
@@ -241,7 +360,7 @@
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
     }
 
-    /* Pop-up Modal Konfirmasi OFF (Hanya muncul saat logo diklik oleh Andreana YP / Hendra Catur) */
+    /* Pop-up Modal Konfirmasi */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -270,11 +389,19 @@
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
     }
 
+    .modal-box.modal-warn {
+      border-color: rgba(251, 191, 36, 0.5);
+    }
+
     .modal-title {
       font-size: 16px;
       font-weight: 800;
       color: #f87171;
       letter-spacing: 0.4px;
+    }
+
+    .modal-box.modal-warn .modal-title {
+      color: #fbbf24;
     }
 
     .modal-desc {
@@ -315,6 +442,12 @@
       box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35);
     }
 
+    .modal-btn-finish {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #111827;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+    }
+
     .toast {
       position: fixed;
       bottom: 24px;
@@ -332,6 +465,9 @@
       transition: opacity 0.25s ease, transform 0.25s ease;
       z-index: 99;
       white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
 
@@ -342,72 +478,169 @@
   </style>
 </head>
 <body>
-  <!-- Layer 1: Foto Menara Asli -->
+  <!-- Layer 1: Foto Menara Asli + Fallback SVG jika gambar belum ada -->
   <img
     id="imgTowerBg"
     class="bg-tower-photo"
     src="./bg_tower_photo.jpg"
     alt=""
-    onerror="tryNextExt(this, 'bg_tower_photo', ['png', 'webp'])"
+    onerror="handleBgImgError(this, ['png', 'webp'])"
   />
+  <div id="bgTowerFallback" class="bg-tower-fallback" aria-hidden="true">
+    <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+      <g stroke="#94a3b8" stroke-width="2" fill="none">
+        <path d="M150 110 A65 65 0 0 1 250 110" stroke-opacity="0.65" />
+        <path d="M125 85 A95 95 0 0 1 275 85" stroke-opacity="0.45" />
+        <path d="M100 60 A125 125 0 0 1 300 60" stroke-opacity="0.25" />
+        <line x1="200" y1="85" x2="200" y2="165" stroke-width="3" />
+        <circle cx="200" cy="82" r="5" fill="#f87171" stroke="none" />
+        <polygon points="200,140 165,360 235,360" />
+        <polygon points="165,360 120,760 280,760 235,360" />
+        <line x1="188" y1="210" x2="212" y2="210" />
+        <line x1="177" y1="285" x2="223" y2="285" />
+        <line x1="154" y1="450" x2="246" y2="450" />
+        <line x1="142" y1="550" x2="258" y2="550" />
+        <line x1="130" y1="655" x2="270" y2="655" />
+        <line x1="188" y1="210" x2="223" y2="285" />
+        <line x1="212" y1="210" x2="177" y2="285" />
+        <line x1="165" y1="360" x2="246" y2="450" />
+        <line x1="235" y1="360" x2="154" y2="450" />
+        <line x1="154" y1="450" x2="258" y2="550" />
+        <line x1="246" y1="450" x2="142" y2="550" />
+        <line x1="142" y1="550" x2="270" y2="655" />
+        <line x1="258" y1="550" x2="130" y2="655" />
+      </g>
+    </svg>
+  </div>
 
   <!-- Layer 2: Overlay Gradasi Merah -> Hijau -->
   <div class="bg-gradient-overlay"></div>
 
   <!-- Layer 3: Konten Utama -->
   <div class="container">
-    <!-- Logo Telkomsel (Tombol rahasia khusus Andreana YP & Hendra Catur) -->
+    <!-- Logo Telkomsel + Fallback SVG -->
     <img
       id="imgLogoTsel"
       class="logo-img"
       src="./ic_logo_telkomsel.png"
       alt="Telkomsel"
       onclick="handleLogoClick()"
-      onerror="tryNextExt(this, 'ic_logo_telkomsel', ['webp', 'jpg'])"
+      onerror="handleLogoImgError(this, ['webp', 'jpg'])"
     />
+    <div id="logoTselFallback" class="logo-fallback" onclick="handleLogoClick()" title="Telkomsel">
+      <svg viewBox="0 0 100 100" width="82" height="82">
+        <defs>
+          <linearGradient id="tselGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff2a2a" />
+            <stop offset="100%" stop-color="#b91c1c" />
+          </linearGradient>
+        </defs>
+        <path d="M50 8 C74 8 92 25 92 48 C92 71 73 92 50 92 C27 92 8 71 8 48 C8 25 26 8 50 8 Z" fill="url(#tselGrad)" stroke="rgba(255,255,255,0.35)" stroke-width="2.5" />
+        <path d="M30 33 H70 V44 H56 V71 H44 V44 H30 Z" fill="#ffffff" />
+      </svg>
+    </div>
 
-    <h1>ABSENSI PIC</h1>
+    <!-- Judul Utama: ABSENSI PIC -> HANDLING ALARM setelah Check-In -->
+    <h1 id="mainTitle">ABSENSI PIC</h1>
     <div class="subtitle">TELKOMSEL • NOP MALANG</div>
 
     <div class="card">
+      <!-- BAGIAN ATAS: NAMA PIC / TEAM (Mengunci otomatis sesuai akun setelah Check-In) -->
       <div id="labelPic" class="label">NAMA PIC</div>
 
       <div id="picLockedBox" class="value-main" style="display:none;">
         <span id="picLockedText">-</span>
+        <span id="picClusterBadge" class="cluster-pill" style="display:none;">-</span>
       </div>
 
       <select id="spPic" onchange="onSelectPicChange()"></select>
 
       <div id="deviceInfo" class="device-info">🔒 Memeriksa identitas perangkat...</div>
 
-      <div class="label">CLUSTER TUGAS</div>
-      <div id="tvCluster" class="value-main">-</div>
+      <!-- MODE 1: FORM SEBELUM CHECK-IN -->
+      <div id="checkInSection">
+        <div class="label">CLUSTER TUGAS</div>
+        <div id="tvCluster" class="value-main">-</div>
 
-      <div class="label">PIN KEAMANAN (4 ANGKA TERAKHIR NO. HP)</div>
-      <input
-        id="etPin"
-        type="password"
-        inputmode="numeric"
-        maxlength="4"
-        placeholder="•••• (4 digit terakhir HP)"
-        autocomplete="off"
-      />
+        <div class="label">PIN KEAMANAN (4 ANGKA TERAKHIR NO. HP)</div>
+        <input
+          id="etPin"
+          type="password"
+          inputmode="numeric"
+          maxlength="4"
+          placeholder="•••• (4 digit terakhir HP)"
+          autocomplete="off"
+        />
 
-      <div class="label">STATUS KEHADIRAN</div>
-      <div id="tvStatus" class="status-text">Belum Check-In Hari Ini</div>
+        <div class="label">STATUS KEHADIRAN</div>
+        <div id="tvStatus" class="status-text">Belum Check-In Hari Ini</div>
+      </div>
+
+      <!-- MODE 2: FORM SETELAH CHECK-IN (HANDLING ALARM) -->
+      <div id="trackerSection" style="display:none;">
+        <div class="label-row">
+          <div class="label">PILIH SITE ID</div>
+          <button type="button" class="btn-mini-refresh" onclick="refreshSiteDropdowns()">↻ Sync Data</button>
+        </div>
+        <select id="spSite" onchange="onSelectSiteChange()">
+          <option value="">Memuat data master Site ID...</option>
+        </select>
+
+        <div class="label">CLASS SITE</div>
+        <div class="frozen-box">
+          <span id="tvSiteClass">-</span>
+          <span class="frozen-tag">MASTER DATA</span>
+        </div>
+
+        <div class="label">STATUS PEKERJAAN</div>
+        <select id="spSiteStatus">
+          <option value="">Memuat data master Status...</option>
+        </select>
+
+        <div id="tvTrackerInfo" class="last-update-info">
+          ✅ Sudah Check-In • Pilih Site ID &amp; Status lalu tekan Submit.
+        </div>
+      </div>
     </div>
 
-    <button id="btnCheckIn" type="button" class="btn-primary" onclick="handleCheckIn()">
+    <!-- Tombol Utama: CHECK-IN ABSEN (sebelum absen) / SUBMIT UPDATE (setelah absen) -->
+    <button id="btnMainAction" type="button" class="btn-primary" onclick="handleMainButtonClick()">
       CHECK-IN ABSEN
     </button>
 
-    <div class="footer-note">
+    <!-- Tombol Selesai: Menghapus data Site ID & Status saat pekerjaan selesai -->
+    <button
+      id="btnFinishWork"
+      type="button"
+      class="btn-finish"
+      style="display:none;"
+      onclick="openFinishConfirmModal()"
+    >
+      SELESAI (HAPUS SITE &amp; STATUS)
+    </button>
+
+    <div id="footerNote" class="footer-note">
       Cukup tekan Check-In satu kali saat mulai bertugas. Aplikasi dapat ditutup setelah status Hadir muncul.
     </div>
   </div>
 
+  <!-- Pop-up Konfirmasi SELESAI -->
+  <div id="finishConfirmModal" class="modal-backdrop" onclick="closeFinishConfirmModal()">
+    <div class="modal-box modal-warn" onclick="event.stopPropagation()">
+      <div class="modal-title">PEKERJAAN SELESAI?</div>
+      <div class="modal-desc">
+        Data <strong>Site ID</strong> dan <strong>Status</strong> untuk
+        <strong id="finishModalPicName">-</strong> akan dikosongkan agar site tidak terkunci dan bisa digunakan team lain.
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn modal-btn-cancel" onclick="closeFinishConfirmModal()">Batal</button>
+        <button type="button" class="modal-btn modal-btn-finish" onclick="confirmFinishWork()">Ya, Selesai</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Pop-up Konfirmasi OFF (Hanya muncul saat logo diklik oleh Andreana YP / Hendra Catur) -->
-  <div id="devOffModal" class="modal-backdrop" onclick="closeDevOffModal(event)">
+  <div id="devOffModal" class="modal-backdrop" onclick="closeDevOffModal()">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-title">NONAKTIFKAN TRACKING (OFF)</div>
       <div class="modal-desc">
@@ -423,19 +656,50 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    function tryNextExt(imgEl, baseName, remainingExts) {
-      if (!remainingExts || remainingExts.length === 0) {
-        imgEl.style.display = "none";
+    function handleBgImgError(imgEl, remainingExts) {
+      if (remainingExts && remainingExts.length > 0) {
+        const nextExt = remainingExts.shift();
+        imgEl.onerror = function() {
+          handleBgImgError(imgEl, remainingExts);
+        };
+        imgEl.src = "./bg_tower_photo." + nextExt;
         return;
       }
-      const nextExt = remainingExts.shift();
-      imgEl.onerror = function() {
-        tryNextExt(imgEl, baseName, remainingExts);
-      };
-      imgEl.src = "./" + baseName + "." + nextExt;
+      imgEl.style.display = "none";
+      const fallback = document.getElementById("bgTowerFallback");
+      if (fallback) fallback.style.display = "block";
     }
 
-    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz0SB_Q48deAGm900wCgT9tPpj8shae4Gez060446snTbNSvFfHRZ9U3EUth4RaCw6C/exec";
+    function handleLogoImgError(imgEl, remainingExts) {
+      if (remainingExts && remainingExts.length > 0) {
+        const nextExt = remainingExts.shift();
+        imgEl.onerror = function() {
+          handleLogoImgError(imgEl, remainingExts);
+        };
+        imgEl.src = "./ic_logo_telkomsel." + nextExt;
+        return;
+      }
+      imgEl.style.display = "none";
+      const fallback = document.getElementById("logoTselFallback");
+      if (fallback) fallback.style.display = "flex";
+    }
+
+    // =========================================================================
+    // KONFIGURASI ENDPOINT GAS
+    // =========================================================================
+    // 1. GAS Absensi Awal & Daftar Tim
+    const GAS_ABSENSI_URL = "https://script.google.com/macros/s/AKfycbz0SB_Q48deAGm900wCgT9tPpj8shae4Gez060446snTbNSvFfHRZ9U3EUth4RaCw6C/exec";
+
+    // 2. GAS Update Handling Alarm (UPDATE TEAM P2:U33)
+    const GAS_HANDLING_ALARM_URL = "https://script.google.com/macros/s/AKfycbxHqwRDCBrLivKaL7CJbfvGjuBwld8jCRn9xGXADeJVddBrHqMa6xnoOWVNALXjpgp2/exec";
+
+    // 3. GAS Record Koordinat Team (Untuk disinkronkan dengan service Kotlin)
+    const GAS_RECORD_GPS_URL = "https://script.google.com/macros/s/AKfycbxjNpRGRAKga9VSDNzHG-c-MvAPdabpcNnpVY4vuG7GIlTXJStFyKSgx50BQap7hiV6vg/exec";
+
+    const TRACKER_SHEET_ID = "1kh0PRSEs8j4Hzxdd9LI5eYUG50mV9M-Cs5HlUZrPoWI";
+    const TRACKER_SHEET_NAME = "UPDATE TEAM";
+    const TRACKER_RANGE = "P2:U33";
+
     const DEVELOPER_NAMES = ["andreana yp", "hendra catur"];
 
     const FALLBACK_TEAM = [
@@ -480,10 +744,19 @@
       isLocked: false,
       picName: "Andreana YP",
       cluster: "NOP Lead",
+      phoneNumber: "",
       shortDeviceId: "WEB-PREVIEW",
       isDailyCheckedIn: false,
       statusText: "Belum Check-In Hari Ini",
-      team: FALLBACK_TEAM
+      savedPin: "",
+      team: FALLBACK_TEAM,
+      masterSites: [],
+      takenSites: [],
+      statusList: [],
+      selectedSite: "",
+      selectedSiteClass: "-",
+      selectedStatus: "",
+      lastTrackerUpdateText: ""
     };
 
     function showToast(msg) {
@@ -491,7 +764,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
     }
 
     function isDeveloperAccount(name) {
@@ -499,28 +772,204 @@
     }
 
     function getActivePicName() {
-      return appState.isLocked ? (appState.picName || "") : (document.getElementById("spPic").value || "");
+      if (appState.isLocked || appState.isDailyCheckedIn) {
+        return appState.picName || "";
+      }
+      return document.getElementById("spPic").value || "";
     }
 
     function updateLogoInteractivity(picName) {
-      const logoEl = document.getElementById("imgLogoTsel");
-      if (isDeveloperAccount(picName)) {
-        logoEl.classList.add("logo-dev-active");
-      } else {
-        logoEl.classList.remove("logo-dev-active");
+      const logoImg = document.getElementById("imgLogoTsel");
+      const logoFallback = document.getElementById("logoTselFallback");
+      const isDev = isDeveloperAccount(picName);
+      if (logoImg) logoImg.classList.toggle("logo-dev-active", isDev);
+      if (logoFallback) logoFallback.classList.toggle("logo-dev-active", isDev);
+    }
+
+    /* Normalisasi daftar Site ID murni tanpa akhiran FOP/Cluster */
+    function normalizeMasterSites(rawSites) {
+      if (!Array.isArray(rawSites)) return [];
+      return rawSites.map(item => {
+        if (typeof item === "string") {
+          const clean = item.trim();
+          return clean ? { siteId: clean, siteClass: "-", label: clean } : null;
+        }
+        if (item && typeof item === "object") {
+          const siteId = String(item.siteId || item.id || item.site || item.value || "").trim();
+          const siteClass = String(item.siteClass || item.class || item.kelas || "-").trim() || "-";
+          if (!siteId) return null;
+          return { siteId, siteClass, label: siteId };
+        }
+        return null;
+      }).filter(Boolean);
+    }
+
+    function findTakenInfo(siteId) {
+      const target = String(siteId || "").trim().toLowerCase();
+      if (!target || !Array.isArray(appState.takenSites)) return null;
+      return appState.takenSites.find(t => String(t.siteId || "").trim().toLowerCase() === target) || null;
+    }
+
+    function isTakenByOtherTeam(siteId) {
+      const taken = findTakenInfo(siteId);
+      if (!taken) return null;
+      const myPic = getActivePicName().trim().toLowerCase();
+      const holder = String(taken.team || "").trim();
+      if (holder && holder.toLowerCase() !== myPic) {
+        return holder;
       }
+      return null;
+    }
+
+    function lookupSiteClass(siteId) {
+      const target = String(siteId || "").trim().toLowerCase();
+      if (!target) return "-";
+
+      const normalized = normalizeMasterSites(appState.masterSites);
+      const foundMaster = normalized.find(m => m.siteId.toLowerCase() === target);
+      if (foundMaster && foundMaster.siteClass && foundMaster.siteClass !== "-") {
+        return foundMaster.siteClass;
+      }
+
+      const foundTaken = findTakenInfo(siteId);
+      if (foundTaken && foundTaken.siteClass && foundTaken.siteClass !== "-") {
+        return foundTaken.siteClass;
+      }
+
+      return "-";
+    }
+
+    function populateSiteDropdown(masterSites, selectedSite) {
+      const spSite = document.getElementById("spSite");
+      const currentVal = selectedSite !== undefined ? selectedSite : (spSite.value || "");
+      const normalized = normalizeMasterSites(masterSites);
+
+      const seenIds = new Set(normalized.map(m => m.siteId.toLowerCase()));
+      if (Array.isArray(appState.takenSites)) {
+        appState.takenSites.forEach(t => {
+          const sid = String(t.siteId || "").trim();
+          if (sid && !seenIds.has(sid.toLowerCase())) {
+            seenIds.add(sid.toLowerCase());
+            normalized.push({
+              siteId: sid,
+              siteClass: String(t.siteClass || "-").trim() || "-",
+              label: sid
+            });
+          }
+        });
+      }
+
+      spSite.innerHTML = "";
+
+      const placeholderOpt = document.createElement("option");
+      placeholderOpt.value = "";
+      placeholderOpt.textContent = normalized.length > 0
+        ? "-- Pilih Site ID (" + normalized.length + " master) --"
+        : "-- Tekan Sync Data --";
+      spSite.appendChild(placeholderOpt);
+
+      normalized.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.siteId;
+        opt.dataset.siteClass = item.siteClass || "-";
+
+        const otherHolder = isTakenByOtherTeam(item.siteId);
+        if (otherHolder) {
+          opt.disabled = true;
+          opt.textContent = item.label + "  [DIPAKAI: " + otherHolder + "]";
+        } else {
+          opt.textContent = item.label;
+        }
+        spSite.appendChild(opt);
+      });
+
+      if (currentVal && Array.from(spSite.options).some(o => o.value === currentVal && !o.disabled)) {
+        spSite.value = currentVal;
+      } else {
+        spSite.value = "";
+      }
+
+      onSelectSiteChange();
+    }
+
+    function populateStatusDropdown(statusList, selectedStatus) {
+      const spStatus = document.getElementById("spSiteStatus");
+      const list = Array.isArray(statusList) ? statusList : [];
+      const currentVal = selectedStatus !== undefined ? selectedStatus : (spStatus.value || "");
+
+      spStatus.innerHTML = "";
+
+      const placeholderOpt = document.createElement("option");
+      placeholderOpt.value = "";
+      placeholderOpt.textContent = list.length > 0
+        ? "-- Pilih Status --"
+        : "-- Tekan Sync Data --";
+      spStatus.appendChild(placeholderOpt);
+
+      list.forEach(st => {
+        const val = String(st || "").trim();
+        if (!val) return;
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = val;
+        spStatus.appendChild(opt);
+      });
+
+      if (currentVal && Array.from(spStatus.options).some(o => o.value === currentVal)) {
+        spStatus.value = currentVal;
+      } else {
+        spStatus.value = "";
+      }
+    }
+
+    function onSelectSiteChange() {
+      const spSite = document.getElementById("spSite");
+      const tvSiteClass = document.getElementById("tvSiteClass");
+      const chosenSite = spSite.value.trim();
+
+      if (!chosenSite) {
+        appState.selectedSite = "";
+        appState.selectedSiteClass = "-";
+        tvSiteClass.textContent = "-";
+        return;
+      }
+
+      const otherHolder = isTakenByOtherTeam(chosenSite);
+      if (otherHolder) {
+        showToast("Site " + chosenSite + " sedang dipakai oleh " + otherHolder + ".");
+        spSite.value = "";
+        tvSiteClass.textContent = "-";
+        return;
+      }
+
+      const selectedOpt = spSite.options[spSite.selectedIndex];
+      const optClass = selectedOpt && selectedOpt.dataset ? selectedOpt.dataset.siteClass : "";
+      const resolvedClass = (optClass && optClass !== "-") ? optClass : lookupSiteClass(chosenSite);
+
+      appState.selectedSite = chosenSite;
+      appState.selectedSiteClass = resolvedClass;
+      tvSiteClass.textContent = resolvedClass || "-";
     }
 
     function renderState(incomingState) {
       appState = Object.assign({}, appState, incomingState || {});
+
+      const mainTitle = document.getElementById("mainTitle");
       const picLockedBox = document.getElementById("picLockedBox");
+      const picClusterBadge = document.getElementById("picClusterBadge");
       const spPic = document.getElementById("spPic");
       const labelPic = document.getElementById("labelPic");
       const deviceInfo = document.getElementById("deviceInfo");
       const tvCluster = document.getElementById("tvCluster");
       const etPin = document.getElementById("etPin");
       const tvStatus = document.getElementById("tvStatus");
-      const btnCheckIn = document.getElementById("btnCheckIn");
+      const tvTrackerInfo = document.getElementById("tvTrackerInfo");
+      const checkInSection = document.getElementById("checkInSection");
+      const trackerSection = document.getElementById("trackerSection");
+      const btnMainAction = document.getElementById("btnMainAction");
+      const btnFinishWork = document.getElementById("btnFinishWork");
+      const footerNote = document.getElementById("footerNote");
+
       if (appState.savedPin && !etPin.value) {
         etPin.value = appState.savedPin;
       }
@@ -528,16 +977,34 @@
       let activePic = appState.picName || "";
       const team = (Array.isArray(appState.team) && appState.team.length > 0) ? appState.team : FALLBACK_TEAM;
 
-      if (appState.isLocked && activePic) {
-        labelPic.textContent = "NAMA PIC (SELAMAT BEKERJA)";
+      const mustLockPic = Boolean(appState.isLocked || appState.isDailyCheckedIn);
+
+      if (mustLockPic && activePic) {
+        const matchedMember = team.find(m => m.pic.toLowerCase() === activePic.toLowerCase());
+        const resolvedCluster = appState.cluster || (matchedMember ? matchedMember.cluster : "-");
+        appState.cluster = resolvedCluster;
+
+        labelPic.textContent = appState.isDailyCheckedIn
+          ? "NAMA TEAM / PIC (TERKUNCI)"
+          : "NAMA PIC (SELAMAT BEKERJA)";
         picLockedBox.style.display = "flex";
         spPic.style.display = "none";
         document.getElementById("picLockedText").textContent = activePic;
-        deviceInfo.textContent = "ID Perangkat: " + (appState.shortDeviceId || "-");
-        tvCluster.textContent = appState.cluster || "-";
+
+        if (appState.isDailyCheckedIn && resolvedCluster && resolvedCluster !== "-") {
+          picClusterBadge.textContent = resolvedCluster;
+          picClusterBadge.style.display = "inline-block";
+        } else {
+          picClusterBadge.style.display = "none";
+        }
+
+        const phoneSuffix = appState.phoneNumber ? (" • HP: " + appState.phoneNumber) : "";
+        deviceInfo.textContent = "🔒 Akun terkunci • ID: " + (appState.shortDeviceId || "-") + phoneSuffix;
+        tvCluster.textContent = resolvedCluster;
       } else {
         labelPic.textContent = "PILIH NAMA PIC (" + team.length + " TIM)";
         picLockedBox.style.display = "none";
+        picClusterBadge.style.display = "none";
         spPic.style.display = "block";
 
         const currentSignature = Array.from(spPic.options).map(o => o.value).join("|");
@@ -560,21 +1027,44 @@
         const selectedMember = team.find(m => m.pic.toLowerCase() === (spPic.value || "").toLowerCase()) || team[0];
         if (selectedMember) {
           activePic = selectedMember.pic;
+          appState.picName = activePic;
+          appState.cluster = selectedMember.cluster || "-";
           spPic.value = activePic;
-          tvCluster.textContent = selectedMember.cluster || "-";
+          tvCluster.textContent = appState.cluster;
         }
         deviceInfo.textContent = "🔓 Belum terikat • Terkunci otomatis saat Check-In (" + (appState.shortDeviceId || "-") + ")";
       }
 
       updateLogoInteractivity(activePic);
-
       tvStatus.textContent = appState.statusText || "Belum Check-In Hari Ini";
+
       if (appState.isDailyCheckedIn) {
         document.body.classList.add("checked-in");
-        btnCheckIn.textContent = "✅ ABSENSI BERHASIL TERKIRIM";
+        mainTitle.textContent = "HANDLING ALARM";
+        checkInSection.style.display = "none";
+        trackerSection.style.display = "block";
+
+        populateSiteDropdown(appState.masterSites, appState.selectedSite);
+        populateStatusDropdown(appState.statusList, appState.selectedStatus);
+
+        const defaultInfo = appState.selectedSite
+          ? ("📌 Aktif: " + appState.selectedSite + " (" + (appState.selectedSiteClass || "-") + ") • " + (appState.selectedStatus || "-"))
+          : ("✅ " + (appState.statusText || "Hadir") + " • Pilih Site ID & Status lalu tekan Submit.");
+
+        tvTrackerInfo.textContent = appState.lastTrackerUpdateText || defaultInfo;
+
+        btnMainAction.textContent = "SUBMIT UPDATE";
+        btnFinishWork.style.display = "block";
+        footerNote.textContent = "Tekan SUBMIT untuk update Site ID & Status. Tekan SELESAI untuk menghapus keduanya saat tugas beres.";
       } else {
         document.body.classList.remove("checked-in");
-        btnCheckIn.textContent = "CHECK-IN ABSEN";
+        mainTitle.textContent = "ABSENSI PIC";
+        checkInSection.style.display = "block";
+        trackerSection.style.display = "none";
+
+        btnMainAction.textContent = "CHECK-IN ABSEN";
+        btnFinishWork.style.display = "none";
+        footerNote.textContent = "Cukup tekan Check-In satu kali saat mulai bertugas. Aplikasi dapat ditutup setelah status Hadir muncul.";
       }
     }
 
@@ -598,6 +1088,14 @@
       });
     }
 
+    function handleMainButtonClick() {
+      if (appState.isDailyCheckedIn) {
+        handleSubmitSiteUpdate();
+      } else {
+        handleCheckIn();
+      }
+    }
+
     function handleCheckIn() {
       const pic = getActivePicName();
       const pin = document.getElementById("etPin").value.trim();
@@ -612,14 +1110,205 @@
         return;
       }
 
+      appState.savedPin = pin;
+
       if (window.AndroidBridge && window.AndroidBridge.submitCheckIn) {
         window.AndroidBridge.submitCheckIn(pic, pin);
       } else {
-        showToast("Gunakan aplikasi Android Absensi PIC untuk Check-In GPS.");
+        const nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+        renderState({
+          isLocked: true,
+          picName: pic,
+          isDailyCheckedIn: true,
+          statusText: "Hadir (" + nowStr + ")"
+        });
+        fetchTrackerDropdownsFromSheet();
+        showToast("Simulasi Check-In berhasil untuk " + pic);
       }
     }
 
-    /* Klik pada Logo Telkomsel: HANYA memunculkan pop-up untuk Andreana YP & Hendra Catur */
+    async function handleSubmitSiteUpdate() {
+      const pic = getActivePicName();
+      const pin = (document.getElementById("etPin").value.trim() || appState.savedPin || "").trim();
+      const siteId = document.getElementById("spSite").value.trim();
+      const siteClass = document.getElementById("tvSiteClass").textContent.trim();
+      const status = document.getElementById("spSiteStatus").value.trim();
+
+      if (!pic) {
+        showToast("Akun PIC tidak ditemukan.");
+        return;
+      }
+      if (!siteId) {
+        showToast("Pilih Site ID terlebih dahulu.");
+        document.getElementById("spSite").focus();
+        return;
+      }
+      const otherHolder = isTakenByOtherTeam(siteId);
+      if (otherHolder) {
+        showToast("Site " + siteId + " sudah diambil oleh " + otherHolder + ".");
+        return;
+      }
+      if (!status) {
+        showToast("Pilih Status terlebih dahulu.");
+        document.getElementById("spSiteStatus").focus();
+        return;
+      }
+
+      const payload = {
+        action: "updatesitestatus",
+        gasUrl: GAS_HANDLING_ALARM_URL,
+        spreadsheetId: TRACKER_SHEET_ID,
+        sheetName: TRACKER_SHEET_NAME,
+        range: TRACKER_RANGE,
+        pic: pic,
+        cluster: appState.cluster || "-",
+        pin: pin,
+        siteId: siteId,
+        siteClass: siteClass,
+        status: status
+      };
+
+      if (window.AndroidBridge && window.AndroidBridge.submitSiteUpdate) {
+        window.AndroidBridge.submitSiteUpdate(JSON.stringify(payload));
+        return;
+      }
+
+      const btnMain = document.getElementById("btnMainAction");
+      const btnFinish = document.getElementById("btnFinishWork");
+      btnMain.disabled = true;
+      btnFinish.disabled = true;
+      btnMain.textContent = "MENYIMPAN UPDATE...";
+
+      try {
+        const res = await fetch(GAS_HANDLING_ALARM_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        const nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+
+        if (data && data.ok) {
+          const updatedTaken = Array.isArray(data.takenSites)
+            ? data.takenSites
+            : updateLocalTakenList(pic, siteId, siteClass, status);
+
+          renderState({
+            selectedSite: siteId,
+            selectedSiteClass: data.siteClass || siteClass,
+            selectedStatus: status,
+            masterSites: (Array.isArray(data.masterSites) && data.masterSites.length > 0) ? data.masterSites : appState.masterSites,
+            takenSites: updatedTaken,
+            statusList: (Array.isArray(data.statusList) && data.statusList.length > 0) ? data.statusList : appState.statusList,
+            lastTrackerUpdateText: "✅ Tersimpan (" + nowStr + "): " + siteId + " (" + (data.siteClass || siteClass) + ") • " + status
+          });
+          showToast(data.message || "Site ID & Status berhasil diupdate.");
+        } else {
+          showToast((data && data.message) ? data.message : "Gagal menyimpan update ke server.");
+          await fetchTrackerDropdownsFromSheet();
+        }
+      } catch (err) {
+        showToast("Gagal terhubung ke GAS Handling Alarm. Periksa koneksi internet.");
+      } finally {
+        btnMain.disabled = false;
+        btnFinish.disabled = false;
+        btnMain.textContent = "SUBMIT UPDATE";
+      }
+    }
+
+    function openFinishConfirmModal() {
+      const pic = getActivePicName();
+      document.getElementById("finishModalPicName").textContent = pic || "-";
+      document.getElementById("finishConfirmModal").classList.add("show");
+    }
+
+    function closeFinishConfirmModal() {
+      document.getElementById("finishConfirmModal").classList.remove("show");
+    }
+
+    async function confirmFinishWork() {
+      closeFinishConfirmModal();
+      const pic = getActivePicName();
+      const pin = (document.getElementById("etPin").value.trim() || appState.savedPin || "").trim();
+
+      if (!pic) {
+        showToast("Akun PIC tidak ditemukan.");
+        return;
+      }
+
+      const payload = {
+        action: "clearsitestatus",
+        gasUrl: GAS_HANDLING_ALARM_URL,
+        spreadsheetId: TRACKER_SHEET_ID,
+        sheetName: TRACKER_SHEET_NAME,
+        range: TRACKER_RANGE,
+        pic: pic,
+        cluster: appState.cluster || "-",
+        pin: pin
+      };
+
+      if (window.AndroidBridge && window.AndroidBridge.submitClearSiteStatus) {
+        window.AndroidBridge.submitClearSiteStatus(JSON.stringify(payload));
+        return;
+      }
+
+      const btnMain = document.getElementById("btnMainAction");
+      const btnFinish = document.getElementById("btnFinishWork");
+      btnMain.disabled = true;
+      btnFinish.disabled = true;
+      btnFinish.textContent = "MENGHAPUS DATA...";
+
+      try {
+        const res = await fetch(GAS_HANDLING_ALARM_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        const nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+
+        if (data && data.ok) {
+          const updatedTaken = Array.isArray(data.takenSites)
+            ? data.takenSites
+            : updateLocalTakenList(pic, "", "-", "");
+
+          renderState({
+            selectedSite: "",
+            selectedSiteClass: "-",
+            selectedStatus: "",
+            masterSites: (Array.isArray(data.masterSites) && data.masterSites.length > 0) ? data.masterSites : appState.masterSites,
+            takenSites: updatedTaken,
+            lastTrackerUpdateText: "✅ Selesai (" + nowStr + ") • Data Site ID & Status dikosongkan."
+          });
+          showToast(data.message || "Pekerjaan selesai. Site ID & Status dihapus.");
+        } else {
+          showToast((data && data.message) ? data.message : "Gagal menghapus data di server.");
+        }
+      } catch (err) {
+        showToast("Gagal terhubung ke GAS Handling Alarm. Periksa koneksi internet.");
+      } finally {
+        btnMain.disabled = false;
+        btnFinish.disabled = false;
+        btnFinish.textContent = "SELESAI (HAPUS SITE & STATUS)";
+      }
+    }
+
+    function updateLocalTakenList(pic, siteId, siteClass, status) {
+      const myPic = String(pic || "").trim().toLowerCase();
+      const filtered = (Array.isArray(appState.takenSites) ? appState.takenSites : [])
+        .filter(t => String(t.team || "").trim().toLowerCase() !== myPic);
+
+      if (siteId) {
+        filtered.push({
+          siteId: siteId,
+          team: pic,
+          siteClass: siteClass || "-",
+          status: status || ""
+        });
+      }
+      return filtered;
+    }
+
     function handleLogoClick() {
       const pic = getActivePicName();
       if (!isDeveloperAccount(pic)) {
@@ -635,7 +1324,7 @@
 
     function confirmDevOff() {
       const pic = getActivePicName();
-      const pin = document.getElementById("etPin").value.trim();
+      const pin = (document.getElementById("etPin").value.trim() || appState.savedPin || "").trim();
       closeDevOffModal();
 
       if (!isDeveloperAccount(pic)) return;
@@ -657,12 +1346,56 @@
       renderState(newState);
     };
 
+    function refreshSiteDropdowns() {
+      showToast("Sinkronisasi data master...");
+      if (window.AndroidBridge && window.AndroidBridge.refreshTrackerDropdowns) {
+        window.AndroidBridge.refreshTrackerDropdowns();
+        return;
+      }
+      fetchTrackerDropdownsFromSheet();
+    }
+
     async function fetchTeamPreviewFromGas() {
       try {
-        const res = await fetch(GAS_WEB_APP_URL + "?action=getteam", { method: "GET" });
+        const res = await fetch(GAS_ABSENSI_URL + "?action=getteam", { method: "GET" });
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.team) && data.team.length > 0) {
           renderState({ team: data.team });
+        }
+      } catch (e) {}
+    }
+
+    async function fetchTrackerDropdownsFromSheet() {
+      try {
+        const urlGas = GAS_HANDLING_ALARM_URL
+          + "?action=gettrackerdropdowns"
+          + "&spreadsheetId=" + encodeURIComponent(TRACKER_SHEET_ID)
+          + "&sheetName=" + encodeURIComponent(TRACKER_SHEET_NAME)
+          + "&range=" + encodeURIComponent(TRACKER_RANGE)
+          + "&pic=" + encodeURIComponent(getActivePicName());
+
+        const res = await fetch(urlGas, { method: "GET" });
+        const data = await res.json();
+        if (data && data.ok) {
+          const nextState = {};
+          if (Array.isArray(data.masterSites)) {
+            nextState.masterSites = data.masterSites;
+          }
+          if (Array.isArray(data.takenSites)) {
+            nextState.takenSites = data.takenSites;
+          }
+          if (Array.isArray(data.statusList)) {
+            nextState.statusList = data.statusList;
+          }
+          if (data.myActiveRow) {
+            if (data.myActiveRow.cluster) nextState.cluster = data.myActiveRow.cluster;
+            if (data.myActiveRow.phone) nextState.phoneNumber = data.myActiveRow.phone;
+            nextState.selectedSite = data.myActiveRow.siteId || "";
+            nextState.selectedSiteClass = data.myActiveRow.siteClass || "-";
+            nextState.selectedStatus = data.myActiveRow.status || "";
+          }
+          renderState(nextState);
+          return;
         }
       } catch (e) {}
     }
@@ -672,11 +1405,13 @@
         try {
           const initial = JSON.parse(window.AndroidBridge.getInitialStateJson());
           renderState(initial);
+          fetchTrackerDropdownsFromSheet();
           return;
         } catch (e) {}
       }
       renderState(appState);
       fetchTeamPreviewFromGas();
+      fetchTrackerDropdownsFromSheet();
     });
   </script>
 </body>
