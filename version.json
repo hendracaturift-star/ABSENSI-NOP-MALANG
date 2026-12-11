@@ -1,7 +1,7 @@
 {
-  "versionCode": 21,
-  "versionName": "6.15",
-  "apkUrl": "https://github.com/hendracaturift-star/ABSENSI-NOP-MALANG/releases/download/v6.15/Absensi-PIC.apk",
-  "notes": "Pembaruan v6.15: Integrasi Handling Alarm (pilihan Site ID, Class otomatis, Status pekerjaan, dan tombol Selesai).",
+  "versionCode": 22,
+  "versionName": "6.16",
+  "apkUrl": "https://github.com/hendracaturift-star/ABSENSI-NOP-MALANG/releases/download/v6.16/Absensi-PIC.apk",
+  "notes": "Pembaruan v6.16: Penandatanganan Release resmi, ukuran APK lebih ringan, dan optimasi Aplikas hemat baterai & bebas panas, Update Handling Alarm",
   "forceUpdate": false
 }
