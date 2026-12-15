@@ -1,7 +1,7 @@
 {
-  "versionCode": 27,
-  "versionName": "6.21",
-  "apkUrl": "https://github.com/hendracaturift-star/ABSENSI-NOP-MALANG/releases/download/v6.21/Absensi-PIC.apk",
-  "notes": "Pembaruan V6.21: Penambahan menu akses cepat Check Volt Rectifier di bawah tombol Datek, Stabil, Penghemat Battery, Low Power.",
+  "versionCode": 28,
+  "versionName": "6.22",
+  "apkUrl": "https://github.com/hendracaturift-star/ABSENSI-NOP-MALANG/releases/download/v6.22/Absensi-PIC.apk",
+  "notes": "Pembaruan v6.22: Penambahan tombol akses cepat DATEK, VOLT, dan VSWR di bagian atas layar setelah Check-In Absen serta perbaikan instalasi update di dalam aplikasi.",
   "forceUpdate": false
 }
