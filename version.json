@@ -1,7 +1,7 @@
 {
-  "versionCode": 27,
-  "versionName": "6.21",
+  "versionCode": 28,
+  "versionName": "6.22",
   "apkUrl": "https://hendracaturift-star.github.io/ABSENSI-NOP-MALANG/Absensi-PIC.apk",
-  "notes": "Pembaruan aplikasi Add DATEK , Check VOLT.",
+  "notes": "Pembaruan v6.22: Tombol DATEK, VOLT, dan VSWR tampil setelah Check-In; VSWR menampilkan Coming Soon.",
   "forceUpdate": false
 }
