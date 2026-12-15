@@ -1,7 +1,7 @@
 {
-  "versionCode": 29,
-  "versionName": "6.23",
-  "apkUrl": "https://github.com/hendracaturift-star/ABSENSI-NOP-MALANG/releases/download/v6.22/Absensi-PIC.apk",
-  "notes": "Pembaruan v6.22: Penambahan tombol akses cepat DATEK, VOLT, dan VSWR di bagian atas layar setelah Check-In Absen serta perbaikan instalasi update di dalam aplikasi.",
+  "versionCode": 30,
+  "versionName": "6.24",
+  "apkUrl": "https://hendracaturift-star.github.io/ABSENSI-NOP-MALANG/Absensi-PIC.apk",
+  "notes": "Perbaikan mekanisme update APK langsung dan kompatibilitas instalasi untuk Android 6.0 ke atas.",
   "forceUpdate": false
 }
