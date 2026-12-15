@@ -1,0 +1,7 @@
+{
+  "versionCode": 31,
+  "versionName": "6.25",
+  "apkUrl": "https://hendracaturift-star.github.io/ABSENSI-NOP-MALANG/Absensi-PIC.apk",
+  "notes": "Mengembalikan mekanisme update melalui browser seperti V6.20. Perbaikan kompatibilitas Android 6.0 ke atas.",
+  "forceUpdate": false
+}
