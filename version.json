@@ -1,7 +1,7 @@
 {
-  "versionCode": 31,
-  "versionName": "6.25",
+  "versionCode": 32,
+  "versionName": "6.26",
   "apkUrl": "https://hendracaturift-star.github.io/ABSENSI-NOP-MALANG/Absensi-PIC.apk",
-  "notes": "Mengembalikan mekanisme update melalui browser seperti V6.20. Perbaikan kompatibilitas Android 6.0 ke atas.",
+  "notes": "Perbaikan stabilitas service di Android 6-15 (MIUI) dan perbaikan mekanisme update aplikasi via browser.",
   "forceUpdate": false
 }
