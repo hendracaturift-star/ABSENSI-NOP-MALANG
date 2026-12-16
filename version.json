@@ -1,7 +1,7 @@
 {
-  "versionCode": 29,
-  "versionName": "6.23",
+  "versionCode": 30,
+  "versionName": "6.24",
   "apkUrl": "https://hendracaturift-star.github.io/ABSENSI-NOP-MALANG/Absensi-PIC.apk",
-  "notes": "Pembaruan v6.23: Perbaikan izin instal pembaruan dalam aplikasi.",
+  "notes": "Pembaruan v6.24: Tombol Update membuka browser untuk mengunduh APK.",
   "forceUpdate": false
 }
