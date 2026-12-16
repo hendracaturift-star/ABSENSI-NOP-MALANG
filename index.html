@@ -421,25 +421,65 @@
       color: #111827;
     }
 
-    .btn-vswr {
+    .top-nav-buttons {
       display: none;
       position: fixed;
       top: 32px;
       left: 12px;
+      right: 12px;
       z-index: 4;
+      align-items: flex-start;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .top-nav-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-vswr,
+    .btn-nav-action {
+      display: inline-flex;
       min-height: 32px;
       padding: 0 14px;
       align-items: center;
       justify-content: center;
       border: 1px solid rgba(255, 255, 255, 0.5);
       border-radius: 999px;
-      background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
       color: #ffffff;
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.4px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+      letter-spacing: 0.3px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
       cursor: pointer;
+      pointer-events: auto;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-vswr {
+      min-width: 108px;
+      min-height: 44px;
+      background: rgba(109, 40, 217, 0.78);
+    }
+
+    .btn-nav-action {
+      width: 124px;
+      min-height: 44px;
+    }
+
+    .btn-nav-datek {
+      background: rgba(185, 28, 28, 0.76);
+    }
+
+    .btn-nav-volt {
+      background: rgba(30, 58, 138, 0.78);
+    }
+
+    .btn-vswr:active,
+    .btn-nav-action:active {
+      transform: scale(0.98);
     }
 
     .vswr-coming-soon {
@@ -542,13 +582,19 @@
 
   <div class="bg-gradient-overlay"></div>
 
-  <button
-    id="btnVswr"
-    type="button"
-    class="btn-vswr"
-    aria-label="Buka informasi VSWR"
-    onclick="openVswrComingSoon()"
-  >VSWR</button>
+  <div id="topNavButtons" class="top-nav-buttons" aria-label="Menu navigasi">
+    <button
+      id="btnVswr"
+      type="button"
+      class="btn-vswr"
+      aria-label="Buka informasi VSWR"
+      onclick="openVswrComingSoon()"
+    >VSWR</button>
+    <div class="top-nav-actions">
+      <button type="button" class="btn-nav-action btn-nav-datek" onclick="openDatekFromWeb()">📡 Datek</button>
+      <button type="button" class="btn-nav-action btn-nav-volt" onclick="openVoltFromWeb()">⚡ Check Volt</button>
+    </div>
+  </div>
 
   <div
     id="vswrComingSoon"
@@ -819,6 +865,28 @@
       document.body.style.overflow = "";
     }
 
+    function supportsHtmlNavigation() {
+      if (!window.AndroidBridge) return true;
+      return typeof window.AndroidBridge.supportsHtmlNavigation === "function"
+        && window.AndroidBridge.supportsHtmlNavigation();
+    }
+
+    function openDatekFromWeb() {
+      if (window.AndroidBridge && window.AndroidBridge.openDatekPage) {
+        window.AndroidBridge.openDatekPage();
+        return;
+      }
+      window.open("https://hendracaturift-star.github.io/DATEK-ANTENA-RRU/", "_blank");
+    }
+
+    function openVoltFromWeb() {
+      if (window.AndroidBridge && window.AndroidBridge.openCheckVoltPage) {
+        window.AndroidBridge.openCheckVoltPage();
+        return;
+      }
+      window.open("https://hendracaturift-star.github.io/Tracking-TEAM-MALANG/CHECK_VOLT_RECT.html", "_blank");
+    }
+
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") closeVswrComingSoon();
     });
@@ -1024,12 +1092,13 @@
       const btnMainAction = document.getElementById("btnMainAction");
       const btnFinishWork = document.getElementById("btnFinishWork");
       const footerNote = document.getElementById("footerNote");
-      const btnVswr = document.getElementById("btnVswr");
+      const topNavButtons = document.getElementById("topNavButtons");
 
       btnMainAction.disabled = false;
       btnFinishWork.disabled = false;
       btnFinishWork.textContent = "SELESAI (HAPUS SITE & STATUS)";
-      btnVswr.style.display = appState.isDailyCheckedIn ? "inline-flex" : "none";
+      topNavButtons.style.display =
+        appState.isDailyCheckedIn && supportsHtmlNavigation() ? "flex" : "none";
 
       if (appState.savedPin && !etPin.value) {
         etPin.value = appState.savedPin;
