@@ -225,6 +225,39 @@
       border-radius: 6px;
     }
 
+    .site-time-details {
+      margin-top: 10px;
+      padding: 4px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      background: rgba(2, 6, 23, 0.2);
+    }
+
+    .site-time-row {
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.35px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .site-time-row + .site-time-row {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .site-time-row strong {
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-align: right;
+    }
+
     select,
     input[type="password"],
     input[type="text"] {
@@ -686,6 +719,21 @@
           <span class="frozen-tag">MASTER DATA</span>
         </div>
 
+        <div id="siteTimeDetails" class="site-time-details" aria-live="polite">
+          <div class="site-time-row">
+            <span>TIME MAINS FAIL</span>
+            <strong id="tvTimeMainsFail">-</strong>
+          </div>
+          <div class="site-time-row">
+            <span>TIME DOWN</span>
+            <strong id="tvTimeDown">-</strong>
+          </div>
+          <div class="site-time-row">
+            <span>TIME CELL DOWN</span>
+            <strong id="tvTimeCellDown">-</strong>
+          </div>
+        </div>
+
         <div class="label">STATUS PEKERJAAN</div>
         <select id="spSiteStatus">
           <option value="">Memuat data master Status...</option>
@@ -921,10 +969,38 @@
           const siteId = String(item.siteId || item.id || item.site || item.value || "").trim();
           const siteClass = String(item.siteClass || item.class || item.kelas || "-").trim() || "-";
           if (!siteId) return null;
-          return { siteId, siteClass, label: siteId };
+          return {
+            siteId,
+            siteClass,
+            label: siteId,
+            timeMainsFail: String(item.timeMainsFail || "-").trim() || "-",
+            timeDown: String(item.timeDown || "-").trim() || "-",
+            timeCellDown: String(item.timeCellDown || "-").trim() || "-"
+          };
         }
         return null;
       }).filter(Boolean);
+    }
+
+    function findSiteTimeMetrics(siteId) {
+      const target = String(siteId || "").trim().toLowerCase();
+      if (!target) return null;
+
+      const masterSite = normalizeMasterSites(appState.masterSites)
+        .find(site => site.siteId.toLowerCase() === target);
+      if (masterSite) return masterSite;
+
+      return findTakenInfo(siteId);
+    }
+
+    function updateSiteTimeDetails(siteId) {
+      const metrics = findSiteTimeMetrics(siteId);
+      document.getElementById("tvTimeMainsFail").textContent =
+        String((metrics && metrics.timeMainsFail) || "-");
+      document.getElementById("tvTimeDown").textContent =
+        String((metrics && metrics.timeDown) || "-");
+      document.getElementById("tvTimeCellDown").textContent =
+        String((metrics && metrics.timeCellDown) || "-");
     }
 
     function findTakenInfo(siteId) {
@@ -1054,6 +1130,7 @@
         appState.selectedSite = "";
         appState.selectedSiteClass = "-";
         tvSiteClass.textContent = "-";
+        updateSiteTimeDetails("");
         return;
       }
 
@@ -1062,6 +1139,7 @@
         showToast("Site " + chosenSite + " sedang dipakai oleh " + otherHolder + ".");
         spSite.value = "";
         tvSiteClass.textContent = "-";
+        updateSiteTimeDetails("");
         return;
       }
 
@@ -1072,6 +1150,7 @@
       appState.selectedSite = chosenSite;
       appState.selectedSiteClass = resolvedClass;
       tvSiteClass.textContent = resolvedClass || "-";
+      updateSiteTimeDetails(chosenSite);
     }
 
     function renderState(incomingState) {
@@ -1176,6 +1255,7 @@
 
         populateSiteDropdown(appState.masterSites, appState.selectedSite);
         populateStatusDropdown(appState.statusList, appState.selectedStatus);
+        updateSiteTimeDetails(appState.selectedSite);
 
         const defaultInfo = appState.selectedSite
           ? ("📌 Aktif: " + appState.selectedSite + " (" + (appState.selectedSiteClass || "-") + ") • " + (appState.selectedStatus || "-"))
