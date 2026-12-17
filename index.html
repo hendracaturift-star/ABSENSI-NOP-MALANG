@@ -891,6 +891,8 @@
       lastTrackerUpdateText: ""
     };
 
+    let siteClassById = {};
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
@@ -1020,9 +1022,138 @@
       return null;
     }
 
+    function parseGvizTableToClassMap(gvizData) {
+      const map = {};
+      const rows = gvizData && gvizData.table && Array.isArray(gvizData.table.rows)
+        ? gvizData.table.rows
+        : [];
+
+      rows.forEach(row => {
+        const cells = row && Array.isArray(row.c) ? row.c : [];
+        const cellSite = cells[0];  // Kolom B: SITE ID
+        const cellClass = cells[1]; // Kolom C: CLASS
+
+        const siteId = cellSite
+          ? String(cellSite.f != null ? cellSite.f : (cellSite.v != null ? cellSite.v : "")).trim()
+          : "";
+        if (!siteId || siteId.toLowerCase() === "site id" || siteId.toLowerCase() === "site_id") return;
+
+        const siteClass = cellClass
+          ? String(cellClass.f != null ? cellClass.f : (cellClass.v != null ? cellClass.v : "")).trim()
+          : "";
+
+        if (siteClass && siteClass !== "-" && !map[siteId.toLowerCase()]) {
+          map[siteId.toLowerCase()] = siteClass;
+        }
+      });
+
+      return map;
+    }
+
+    function fetchSiteClassViaJsonp() {
+      return new Promise((resolve, reject) => {
+        const cbName = "__gvizSiteClassCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+        const script = document.createElement("script");
+        let done = false;
+
+        const cleanup = () => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        };
+
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error("JSONP timeout"));
+        }, 8000);
+
+        window[cbName] = function(data) {
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = function() {
+          cleanup();
+          reject(new Error("JSONP error"));
+        };
+
+        script.src = "https://docs.google.com/spreadsheets/d/"
+          + encodeURIComponent(TRACKER_SHEET_ID)
+          + "/gviz/tq?sheet=" + encodeURIComponent(TRACKER_SHEET_NAME)
+          + "&range=B2:C500&headers=0&tqx=" + encodeURIComponent("out:json;responseHandler:" + cbName)
+          + "&_ts=" + Date.now();
+        document.head.appendChild(script);
+      });
+    }
+
+    function refreshDisplayedSiteClass() {
+      const spSite = document.getElementById("spSite");
+      if (!spSite) return;
+
+      Array.from(spSite.options).forEach(opt => {
+        if (!opt.value) return;
+        const cls = siteClassById[opt.value.trim().toLowerCase()];
+        if (cls && cls !== "-") {
+          opt.dataset.siteClass = cls;
+        }
+      });
+
+      if (appState.isDailyCheckedIn && spSite.value) {
+        onSelectSiteChange();
+      } else if (appState.isDailyCheckedIn && appState.selectedSite) {
+        const cls = lookupSiteClass(appState.selectedSite);
+        appState.selectedSiteClass = cls;
+        document.getElementById("tvSiteClass").textContent = cls || "-";
+      }
+    }
+
+    async function fetchSiteClassFromSheet() {
+      let gvizData = null;
+
+      try {
+        const url = "https://docs.google.com/spreadsheets/d/"
+          + encodeURIComponent(TRACKER_SHEET_ID)
+          + "/gviz/tq?sheet=" + encodeURIComponent(TRACKER_SHEET_NAME)
+          + "&range=B2:C500&headers=0&tqx=out:json&_ts=" + Date.now();
+        const res = await fetch(url, { method: "GET", cache: "no-store" });
+        if (res.ok) {
+          const text = await res.text();
+          const start = text.indexOf("{");
+          const end = text.lastIndexOf("}");
+          if (start !== -1 && end > start) {
+            const parsed = JSON.parse(text.slice(start, end + 1));
+            if (parsed && parsed.table) {
+              gvizData = parsed;
+            }
+          }
+        }
+      } catch (e) {}
+
+      if (!gvizData) {
+        try {
+          const parsed = await fetchSiteClassViaJsonp();
+          if (parsed && parsed.table) {
+            gvizData = parsed;
+          }
+        } catch (e) {}
+      }
+
+      if (gvizData) {
+        siteClassById = parseGvizTableToClassMap(gvizData);
+        refreshDisplayedSiteClass();
+      }
+    }
+
     function lookupSiteClass(siteId) {
       const target = String(siteId || "").trim().toLowerCase();
       if (!target) return "-";
+
+      const sheetClass = siteClassById[target];
+      if (sheetClass && sheetClass !== "-") {
+        return sheetClass;
+      }
 
       const normalized = normalizeMasterSites(appState.masterSites);
       const foundMaster = normalized.find(m => m.siteId.toLowerCase() === target);
@@ -1070,7 +1201,10 @@
       normalized.forEach(item => {
         const opt = document.createElement("option");
         opt.value = item.siteId;
-        opt.dataset.siteClass = item.siteClass || "-";
+        const resolvedItemClass = lookupSiteClass(item.siteId);
+        opt.dataset.siteClass = (resolvedItemClass && resolvedItemClass !== "-")
+          ? resolvedItemClass
+          : (item.siteClass || "-");
 
         const otherHolder = isTakenByOtherTeam(item.siteId);
         if (otherHolder) {
@@ -1143,9 +1277,12 @@
         return;
       }
 
+      const sheetClass = siteClassById[chosenSite.toLowerCase()];
       const selectedOpt = spSite.options[spSite.selectedIndex];
       const optClass = selectedOpt && selectedOpt.dataset ? selectedOpt.dataset.siteClass : "";
-      const resolvedClass = (optClass && optClass !== "-") ? optClass : lookupSiteClass(chosenSite);
+      const resolvedClass = (sheetClass && sheetClass !== "-")
+        ? sheetClass
+        : ((optClass && optClass !== "-") ? optClass : lookupSiteClass(chosenSite));
 
       appState.selectedSite = chosenSite;
       appState.selectedSiteClass = resolvedClass;
@@ -1332,6 +1469,7 @@
           isDailyCheckedIn: true,
           statusText: "Hadir (" + nowStr + ")"
         });
+        fetchSiteClassFromSheet();
         fetchTrackerDropdownsFromSheet();
         showToast("Simulasi Check-In berhasil untuk " + pic);
       }
@@ -1402,15 +1540,18 @@
           const updatedTaken = Array.isArray(data.takenSites)
             ? data.takenSites
             : updateLocalTakenList(pic, siteId, siteClass, status);
+          const resolvedClass = (siteClassById[siteId.toLowerCase()] && siteClassById[siteId.toLowerCase()] !== "-")
+            ? siteClassById[siteId.toLowerCase()]
+            : (data.siteClass || siteClass);
 
           renderState({
             selectedSite: siteId,
-            selectedSiteClass: data.siteClass || siteClass,
+            selectedSiteClass: resolvedClass,
             selectedStatus: status,
             masterSites: (Array.isArray(data.masterSites) && data.masterSites.length > 0) ? data.masterSites : appState.masterSites,
             takenSites: updatedTaken,
             statusList: (Array.isArray(data.statusList) && data.statusList.length > 0) ? data.statusList : appState.statusList,
-            lastTrackerUpdateText: "✅ Tersimpan (" + nowStr + "): " + siteId + " (" + (data.siteClass || siteClass) + ") • " + status
+            lastTrackerUpdateText: "✅ Tersimpan (" + nowStr + "): " + siteId + " (" + resolvedClass + ") • " + status
           });
           showToast(data.message || "Site ID & Status berhasil diupdate.");
         } else {
@@ -1558,6 +1699,7 @@
 
     function refreshSiteDropdowns() {
       showToast("Sinkronisasi data master...");
+      fetchSiteClassFromSheet();
       if (window.AndroidBridge && window.AndroidBridge.refreshTrackerDropdowns) {
         window.AndroidBridge.refreshTrackerDropdowns();
         return;
@@ -1615,6 +1757,7 @@
         try {
           const initial = JSON.parse(window.AndroidBridge.getInitialStateJson());
           renderState(initial);
+          fetchSiteClassFromSheet();
           if (window.AndroidBridge.refreshTrackerDropdowns) {
             window.AndroidBridge.refreshTrackerDropdowns();
           }
@@ -1623,6 +1766,7 @@
       }
       renderState(appState);
       fetchTeamPreviewFromGas();
+      fetchSiteClassFromSheet();
       fetchTrackerDropdownsFromSheet();
     });
   </script>
