@@ -22,6 +22,7 @@
       --btn-shadow: rgba(16, 185, 129, 0.35);
       --status-color: #34d399;
       --accent-border: rgba(52, 211, 153, 0.42);
+      padding-top: 96px;
     }
 
     * {
@@ -454,100 +455,93 @@
       color: #111827;
     }
 
+    /* NAVIGASI ATAS PROPORSIONAL & SELARAS TEMA (RINGAN GPU) */
     .top-nav-buttons {
       display: none;
       position: fixed;
-      top: 32px;
-      left: 12px;
-      right: 12px;
+      top: max(32px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 420px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      padding: 5px;
+      border-radius: 16px;
+      background: rgba(2, 6, 23, 0.46);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
       z-index: 4;
-      align-items: flex-start;
-      justify-content: space-between;
-      pointer-events: none;
     }
 
-    .top-nav-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn-vswr,
-    .btn-nav-action {
+    .btn-nav-item {
       display: inline-flex;
-      min-height: 32px;
-      padding: 0 14px;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      border-radius: 999px;
-      color: #ffffff;
-      font-size: 12px;
+      gap: 5px;
+      min-width: 0;
+      height: 40px;
+      padding: 0 8px;
+      border-radius: 11px;
+      font-size: 11.5px;
       font-weight: 800;
       letter-spacing: 0.3px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
       cursor: pointer;
-      pointer-events: auto;
+      color: #f8fafc;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 3px 10px rgba(0, 0, 0, 0.25);
+      transition: transform 0.12s ease, border-color 0.15s ease, filter 0.15s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .btn-vswr {
-      min-width: 108px;
-      min-height: 44px;
-      background: rgba(109, 40, 217, 0.78);
+    .btn-nav-item svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
     }
 
-    .btn-nav-action {
-      width: 124px;
-      min-height: 44px;
+    /* VSWR: Emerald glass (serasi dengan mode Handling Alarm) */
+    .btn-nav-vswr {
+      background: linear-gradient(145deg, rgba(6, 95, 70, 0.72) 0%, rgba(15, 23, 42, 0.82) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #ecfdf5;
     }
 
+    .btn-nav-vswr svg {
+      color: #34d399;
+    }
+
+    /* DATEK: Muted Telkomsel Crimson glass (selaras warna brand) */
     .btn-nav-datek {
-      background: rgba(185, 28, 28, 0.76);
+      background: linear-gradient(145deg, rgba(153, 27, 27, 0.66) 0%, rgba(15, 23, 42, 0.82) 100%);
+      border: 1px solid rgba(248, 113, 113, 0.46);
+      color: #fef2f2;
     }
 
+    .btn-nav-datek svg {
+      color: #fca5a5;
+    }
+
+    /* Check Volt: Warm Amber glass (selaras tombol SELESAI) */
     .btn-nav-volt {
-      background: rgba(30, 58, 138, 0.78);
+      background: linear-gradient(145deg, rgba(146, 64, 14, 0.62) 0%, rgba(15, 23, 42, 0.82) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      color: #fffbeb;
     }
 
-    .btn-vswr:active,
-    .btn-nav-action:active {
-      transform: scale(0.98);
+    .btn-nav-volt svg {
+      color: #fcd34d;
     }
 
-    .vswr-coming-soon {
-      position: fixed;
-      inset: 0;
-      z-index: 20;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 12px;
-      background: rgba(2, 6, 23, 0.48);
+    .btn-nav-item:active {
+      transform: scale(0.96);
     }
 
-    .vswr-coming-soon img {
-      display: block;
-      width: min(100%, 560px);
-      height: calc(100vh - 48px);
-      height: calc(100dvh - 48px);
-      object-fit: contain;
-      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.5));
-    }
-
-    .btn-vswr-close {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      width: 44px;
-      height: 44px;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      border-radius: 50%;
-      background: rgba(15, 23, 42, 0.88);
-      color: #ffffff;
-      font-size: 22px;
-      font-weight: 700;
-      cursor: pointer;
+    @media (hover: hover) {
+      .btn-nav-item:hover {
+        filter: brightness(1.12);
+      }
     }
 
     .toast {
@@ -619,32 +613,42 @@
     <button
       id="btnVswr"
       type="button"
-      class="btn-vswr"
-      aria-label="Buka informasi VSWR"
-      onclick="openVswrComingSoon()"
-    >VSWR</button>
-    <div class="top-nav-actions">
-      <button type="button" class="btn-nav-action btn-nav-datek" onclick="openDatekFromWeb()">📡 Datek</button>
-      <button type="button" class="btn-nav-action btn-nav-volt" onclick="openVoltFromWeb()">⚡ Check Volt</button>
-    </div>
-  </div>
+      class="btn-nav-item btn-nav-vswr"
+      aria-label="Buka halaman Check VSWR"
+      onclick="openVswrFromWeb()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2 12h3l2.5-6 4 12 3-9 2 3H22" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </svg>
+      <span>VSWR</span>
+    </button>
 
-  <div
-    id="vswrComingSoon"
-    class="vswr-coming-soon"
-    role="dialog"
-    aria-modal="true"
-    aria-label="VSWR Coming Soon"
-    aria-hidden="true"
-    onclick="closeVswrComingSoon()"
-  >
-    <img src="./vswr_coming_soon.webp" alt="VSWR Coming Soon" />
     <button
+      id="btnDatek"
       type="button"
-      class="btn-vswr-close"
-      aria-label="Tutup"
-      onclick="event.stopPropagation(); closeVswrComingSoon()"
-    >×</button>
+      class="btn-nav-item btn-nav-datek"
+      aria-label="Buka halaman DATEK"
+      onclick="openDatekFromWeb()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.4m8.4 0c2.3 2.3 2.3 6.1 0 8.4m2.9-11.3c3.9 3.9 3.9 10.3 0 14.2M12 12v8m-3 0h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <circle cx="12" cy="11" r="1.6" fill="currentColor" />
+      </svg>
+      <span>DATEK</span>
+    </button>
+
+    <button
+      id="btnVolt"
+      type="button"
+      class="btn-nav-item btn-nav-volt"
+      aria-label="Buka halaman Check Volt"
+      onclick="openVoltFromWeb()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M13 2L4.5 13H11l-1 9 8.5-11H12l1-9z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </svg>
+      <span>Check Volt</span>
+    </button>
   </div>
 
   <div class="container">
@@ -828,6 +832,10 @@
     const GAS_HANDLING_ALARM_URL = "https://script.google.com/macros/s/AKfycbxHqwRDCBrLivKaL7CJbfvGjuBwld8jCRn9xGXADeJVddBrHqMa6xnoOWVNALXjpgp2/exec";
     const GAS_RECORD_GPS_URL = "https://script.google.com/macros/s/AKfycbxjNpRGRAKga9VSDNzHG-c-MvAPdabpcNnpVY4vuG7GIlTXJStFyKSgx50BQap7hiV6vg/exec";
 
+    const DATEK_URL = "https://hendracaturift-star.github.io/DATEK-ANTENA-RRU/";
+    const VOLT_URL = "https://hendracaturift-star.github.io/Tracking-TEAM-MALANG/CHECK_VOLT_RECT.html";
+    const VSWR_URL = "https://hendracaturift-star.github.io/Tracking-TEAM-MALANG/CHECK_VSWR.html";
+
     const TRACKER_SHEET_ID = "1kh0PRSEs8j4Hzxdd9LI5eYUG50mV9M-Cs5HlUZrPoWI";
     const TRACKER_SHEET_NAME = "UPDATE TEAM";
     const TRACKER_RANGE = "P2:U33";
@@ -901,24 +909,22 @@
       window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
     }
 
-    function openVswrComingSoon() {
-      const modal = document.getElementById("vswrComingSoon");
-      modal.style.display = "flex";
-      modal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeVswrComingSoon() {
-      const modal = document.getElementById("vswrComingSoon");
-      modal.style.display = "none";
-      modal.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-    }
-
     function supportsHtmlNavigation() {
       if (!window.AndroidBridge) return true;
       return typeof window.AndroidBridge.supportsHtmlNavigation === "function"
         && window.AndroidBridge.supportsHtmlNavigation();
+    }
+
+    function openVswrFromWeb() {
+      if (window.AndroidBridge && typeof window.AndroidBridge.openVswrPage === "function") {
+        window.AndroidBridge.openVswrPage();
+        return;
+      }
+      if (window.AndroidBridge) {
+        window.location.href = VSWR_URL;
+        return;
+      }
+      window.open(VSWR_URL, "_blank", "noopener,noreferrer");
     }
 
     function openDatekFromWeb() {
@@ -926,7 +932,7 @@
         window.AndroidBridge.openDatekPage();
         return;
       }
-      window.open("https://hendracaturift-star.github.io/DATEK-ANTENA-RRU/", "_blank");
+      window.open(DATEK_URL, "_blank", "noopener,noreferrer");
     }
 
     function openVoltFromWeb() {
@@ -934,12 +940,8 @@
         window.AndroidBridge.openCheckVoltPage();
         return;
       }
-      window.open("https://hendracaturift-star.github.io/Tracking-TEAM-MALANG/CHECK_VOLT_RECT.html", "_blank");
+      window.open(VOLT_URL, "_blank", "noopener,noreferrer");
     }
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeVswrComingSoon();
-    });
 
     function isDeveloperAccount(name) {
       return DEVELOPER_NAMES.includes(String(name || "").trim().toLowerCase());
@@ -1314,7 +1316,7 @@
       btnFinishWork.disabled = false;
       btnFinishWork.textContent = "SELESAI (HAPUS SITE & STATUS)";
       topNavButtons.style.display =
-        appState.isDailyCheckedIn && supportsHtmlNavigation() ? "flex" : "none";
+        appState.isDailyCheckedIn && supportsHtmlNavigation() ? "grid" : "none";
 
       if (appState.savedPin && !etPin.value) {
         etPin.value = appState.savedPin;
