@@ -928,16 +928,16 @@
     }
 
     function openDatekFromWeb() {
-      if (window.AndroidBridge && window.AndroidBridge.openDatekPage) {
-        window.AndroidBridge.openDatekPage();
+      if (window.AndroidBridge) {
+        window.location.href = DATEK_URL;
         return;
       }
       window.open(DATEK_URL, "_blank", "noopener,noreferrer");
     }
 
     function openVoltFromWeb() {
-      if (window.AndroidBridge && window.AndroidBridge.openCheckVoltPage) {
-        window.AndroidBridge.openCheckVoltPage();
+      if (window.AndroidBridge) {
+        window.location.href = VOLT_URL;
         return;
       }
       window.open(VOLT_URL, "_blank", "noopener,noreferrer");
