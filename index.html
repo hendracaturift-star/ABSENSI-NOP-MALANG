@@ -544,6 +544,133 @@
       }
     }
 
+    /* MENU DROPDOWN KHUSUS 4 AKUN - POJOK KIRI ATAS (RINGAN GPU) */
+    .special-menu-wrapper {
+      display: none;
+      position: fixed;
+      top: max(32px, env(safe-area-inset-top));
+      left: 14px;
+      z-index: 40;
+      text-align: left;
+    }
+
+    .btn-special-menu {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      background: linear-gradient(145deg, rgba(6, 95, 70, 0.84) 0%, rgba(15, 23, 42, 0.9) 100%);
+      color: #ecfdf5;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 18px rgba(0, 0, 0, 0.4);
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .btn-special-menu:active {
+      transform: scale(0.96);
+    }
+
+    .btn-special-menu svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: #34d399;
+    }
+
+    .btn-special-menu .menu-chevron {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.18s ease;
+    }
+
+    .special-menu-wrapper.open .btn-special-menu .menu-chevron {
+      transform: rotate(180deg);
+    }
+
+    .special-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 290px;
+      max-width: calc(100vw - 28px);
+      max-height: 68vh;
+      overflow-y: auto;
+      padding: 6px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    .special-menu-wrapper.open .special-dropdown {
+      display: block;
+    }
+
+    .special-dropdown-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .special-dropdown-item + .special-dropdown-item {
+      margin-top: 2px;
+    }
+
+    .special-dropdown-item:active {
+      background: rgba(16, 185, 129, 0.25);
+    }
+
+    @media (hover: hover) {
+      .special-dropdown-item:hover {
+        background: rgba(16, 185, 129, 0.18);
+      }
+    }
+
+    .special-dropdown-item.is-empty {
+      color: #94a3b8;
+    }
+
+    .dropdown-badge-soon {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .dropdown-badge-ready {
+      font-size: 14px;
+      line-height: 1;
+      color: #34d399;
+      flex-shrink: 0;
+    }
+
     .toast {
       position: fixed;
       bottom: 24px;
@@ -609,6 +736,7 @@
 
   <div class="bg-gradient-overlay"></div>
 
+  <!-- NAVIGASI STANDAR (UNTUK SELAIN 4 AKUN KHUSUS) -->
   <div id="topNavButtons" class="top-nav-buttons" aria-label="Menu navigasi">
     <button
       id="btnVswr"
@@ -649,6 +777,28 @@
       </svg>
       <span>Check Volt</span>
     </button>
+  </div>
+
+  <!-- MENU DROPDOWN KHUSUS 4 AKUN (POJOK KIRI ATAS) -->
+  <div id="specialMenuWrapper" class="special-menu-wrapper" aria-label="Menu khusus">
+    <button
+      id="btnSpecialMenu"
+      type="button"
+      class="btn-special-menu"
+      aria-haspopup="true"
+      aria-expanded="false"
+      aria-controls="specialDropdown"
+      onclick="toggleSpecialMenu(event)"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" />
+      </svg>
+      <span>MENU</span>
+      <svg class="menu-chevron" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </svg>
+    </button>
+    <div id="specialDropdown" class="special-dropdown" role="menu"></div>
   </div>
 
   <div class="container">
@@ -840,7 +990,34 @@
     const TRACKER_SHEET_NAME = "UPDATE TEAM";
     const TRACKER_RANGE = "P2:U33";
 
+    // Akun GPS OFF (TIDAK DIUBAH - tetap hanya Andreana YP & Hendra Catur)
     const DEVELOPER_NAMES = ["andreana yp", "hendra catur"];
+
+    // =========================================================================
+    // KONFIGURASI MENU DROPDOWN KHUSUS (HANYA 4 AKUN BERIKUT)
+    // =========================================================================
+    const SPECIAL_MENU_ACCOUNTS = [
+      "andreana yp",
+      "kurniawan priandono",
+      "gani shiputra",
+      "hendra catur"
+    ];
+
+    // Daftar isi menu dropdown — copas link GitHub HTML di dalam tanda petik url: ""
+    const SPECIAL_DROPDOWN_ITEMS = [
+      { label: "DSP VSWR",        url: VSWR_URL },
+      { label: "DATEK",           url: DATEK_URL },
+      { label: "DSP UPEU",        url: VOLT_URL },
+      { label: "DSL CELL",        url: "" }, // <-- Copas link GitHub DSL CELL di sini
+      { label: "DSP CELLPHYTOPO", url: "https://hendracaturift-star.github.io/Tracking-TEAM-MALANG/DSP%20CELLPHYTOPO.html" }, // <-- Copas link GitHub DSP CELLPHYTOPO di sini
+      { label: "LST VLANMAP",     url: "" }, // <-- Copas link GitHub LST VLANMAP di sini
+
+      // =======================================================================
+      // >>> TANDA: TAMBAH LIST MENU BARU DI BAWAH SINI <<<
+      // Salin satu baris (hapus tanda // di depannya), lalu ganti nama & link GitHub:
+      // { label: "NAMA MENU BARU", url: "https://hendracaturift-star.github.io/NAMA-REPO/NAMA-FILE.html" },
+      // =======================================================================
+    ];
 
     const FALLBACK_TEAM = [
       { pic: "Andreana YP", cluster: "NOP Lead" },
@@ -941,6 +1118,92 @@
         return;
       }
       window.open(VOLT_URL, "_blank", "noopener,noreferrer");
+    }
+
+    function isSpecialMenuAccount(name) {
+      return SPECIAL_MENU_ACCOUNTS.includes(String(name || "").trim().toLowerCase());
+    }
+
+    function renderSpecialDropdownItems() {
+      const dropdown = document.getElementById("specialDropdown");
+      if (!dropdown) return;
+      dropdown.innerHTML = "";
+
+      SPECIAL_DROPDOWN_ITEMS.forEach(item => {
+        const cleanLabel = String((item && item.label) || "").trim();
+        const cleanUrl = String((item && item.url) || "").trim();
+        if (!cleanLabel) return;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "special-dropdown-item" + (cleanUrl ? "" : " is-empty");
+        btn.setAttribute("role", "menuitem");
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = cleanLabel;
+        btn.appendChild(textSpan);
+
+        const badge = document.createElement("span");
+        if (cleanUrl) {
+          badge.className = "dropdown-badge-ready";
+          badge.textContent = "›";
+        } else {
+          badge.className = "dropdown-badge-soon";
+          badge.textContent = "On Going Progress";
+        }
+        btn.appendChild(badge);
+
+        btn.onclick = function(e) {
+          e.stopPropagation();
+          closeSpecialMenu();
+          openSpecialMenuUrl(cleanLabel, cleanUrl);
+        };
+
+        dropdown.appendChild(btn);
+      });
+    }
+
+    function toggleSpecialMenu(e) {
+      if (e) e.stopPropagation();
+      const wrapper = document.getElementById("specialMenuWrapper");
+      const btn = document.getElementById("btnSpecialMenu");
+      if (!wrapper || !btn) return;
+      const willOpen = !wrapper.classList.contains("open");
+      wrapper.classList.toggle("open", willOpen);
+      btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    }
+
+    function closeSpecialMenu() {
+      const wrapper = document.getElementById("specialMenuWrapper");
+      const btn = document.getElementById("btnSpecialMenu");
+      if (!wrapper || !btn) return;
+      wrapper.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+
+    function openSpecialMenuUrl(label, url) {
+      const targetUrl = String(url || "").trim();
+      if (!targetUrl) {
+        showToast(label + " masih On Going Progress.");
+        return;
+      }
+      if (targetUrl === VSWR_URL) {
+        openVswrFromWeb();
+        return;
+      }
+      if (targetUrl === DATEK_URL) {
+        openDatekFromWeb();
+        return;
+      }
+      if (targetUrl === VOLT_URL) {
+        openVoltFromWeb();
+        return;
+      }
+      if (window.AndroidBridge) {
+        window.location.href = targetUrl;
+        return;
+      }
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
     }
 
     function isDeveloperAccount(name) {
@@ -1311,12 +1574,11 @@
       const btnFinishWork = document.getElementById("btnFinishWork");
       const footerNote = document.getElementById("footerNote");
       const topNavButtons = document.getElementById("topNavButtons");
+      const specialMenuWrapper = document.getElementById("specialMenuWrapper");
 
       btnMainAction.disabled = false;
       btnFinishWork.disabled = false;
       btnFinishWork.textContent = "SELESAI (HAPUS SITE & STATUS)";
-      topNavButtons.style.display =
-        appState.isDailyCheckedIn && supportsHtmlNavigation() ? "grid" : "none";
 
       if (appState.savedPin && !etPin.value) {
         etPin.value = appState.savedPin;
@@ -1384,6 +1646,27 @@
       }
 
       updateLogoInteractivity(activePic);
+
+      const canShowNav = Boolean(appState.isDailyCheckedIn && supportsHtmlNavigation());
+      const showSpecialMenu = canShowNav && isSpecialMenuAccount(activePic);
+
+      if (showSpecialMenu) {
+        topNavButtons.style.display = "none";
+        if (specialMenuWrapper) {
+          const dropdownEl = document.getElementById("specialDropdown");
+          if (dropdownEl && dropdownEl.children.length === 0) {
+            renderSpecialDropdownItems();
+          }
+          specialMenuWrapper.style.display = "block";
+        }
+      } else {
+        if (specialMenuWrapper) {
+          specialMenuWrapper.style.display = "none";
+          closeSpecialMenu();
+        }
+        topNavButtons.style.display = canShowNav ? "grid" : "none";
+      }
+
       tvStatus.textContent = appState.statusText || "Belum Check-In Hari Ini";
 
       if (appState.isDailyCheckedIn) {
@@ -1754,7 +2037,22 @@
       } catch (e) {}
     }
 
+    document.addEventListener("click", (e) => {
+      const wrapper = document.getElementById("specialMenuWrapper");
+      if (wrapper && wrapper.classList.contains("open") && !wrapper.contains(e.target)) {
+        closeSpecialMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeSpecialMenu();
+      }
+    });
+
     window.addEventListener("DOMContentLoaded", () => {
+      renderSpecialDropdownItems();
+
       if (window.AndroidBridge && window.AndroidBridge.getInitialStateJson) {
         try {
           const initial = JSON.parse(window.AndroidBridge.getInitialStateJson());
