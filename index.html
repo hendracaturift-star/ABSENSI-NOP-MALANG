@@ -25,7 +25,7 @@
       padding-top: 96px;
     }
 
-    * {
+- {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -464,9 +464,9 @@
       transform: translateX(-50%);
       width: calc(100% - 24px);
       max-width: 420px;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      padding: 5px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      padding: 4px;
       border-radius: 16px;
       background: rgba(2, 6, 23, 0.46);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -476,16 +476,18 @@
 
     .btn-nav-item {
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 3px;
       min-width: 0;
-      height: 40px;
-      padding: 0 8px;
-      border-radius: 11px;
-      font-size: 11.5px;
+      height: 44px;
+      padding: 0 3px;
+      border-radius: 10px;
+      font-size: 9.5px;
       font-weight: 800;
-      letter-spacing: 0.3px;
+      line-height: 1.1;
+      letter-spacing: 0.1px;
       white-space: nowrap;
       cursor: pointer;
       color: #f8fafc;
@@ -532,6 +534,17 @@
 
     .btn-nav-volt svg {
       color: #fcd34d;
+    }
+
+    /* ALARM ACT: Sky Blue glass (selaras tema gelap & pembeda dari card lain) */
+    .btn-nav-alarm {
+      background: linear-gradient(145deg, rgba(7, 89, 133, 0.68) 0%, rgba(15, 23, 42, 0.82) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      color: #f0f9ff;
+    }
+
+    .btn-nav-alarm svg {
+      color: #7dd3fc;
     }
 
     .btn-nav-item:active {
@@ -778,6 +791,19 @@
       </svg>
       <span>Check Volt</span>
     </button>
+
+    <button
+      id="btnAlarmAct"
+      type="button"
+      class="btn-nav-item btn-nav-alarm"
+      aria-label="Buka halaman ALARM ACT"
+      onclick="openAlarmActFromWeb()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </svg>
+      <span>ALARM ACT</span>
+    </button>
   </div>
 
   <!-- MENU DROPDOWN KHUSUS 4 AKUN (POJOK KIRI ATAS) -->
@@ -986,6 +1012,7 @@
     const DATEK_URL = "https://hendracaturift-star.github.io/DATEK-ANTENA-RRU/";
     const VOLT_URL = "https://hendracaturift-star.github.io/Tracking-TEAM-MALANG/CHECK_VOLT_RECT.html";
     const VSWR_URL = "https://hendracaturift-star.github.io/Tracking-TEAM-MALANG/CHECK_VSWR.html";
+    const ALARM_ACT_URL = "https://hendracaturift-star.github.io/Tracking-TEAM-MALANG/LST_ALMAF.html";
 
     const TRACKER_SHEET_ID = "1kh0PRSEs8j4Hzxdd9LI5eYUG50mV9M-Cs5HlUZrPoWI";
     const TRACKER_SHEET_NAME = "UPDATE TEAM";
@@ -1134,6 +1161,14 @@
         return;
       }
       window.open(VOLT_URL, "_blank", "noopener,noreferrer");
+    }
+
+    function openAlarmActFromWeb() {
+      if (window.AndroidBridge) {
+        window.location.href = ALARM_ACT_URL;
+        return;
+      }
+      window.open(ALARM_ACT_URL, "_blank", "noopener,noreferrer");
     }
 
     function isSpecialMenuAccount(name) {
