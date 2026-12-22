@@ -25,10 +25,6 @@
       padding-top: 96px;
     }
 
-    body.checked-in.nav-cards-hidden {
-      padding-top: 24px;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -137,22 +133,6 @@
       margin-bottom: 18px;
       letter-spacing: 0.8px;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
-    }
-
-    .nav-lock-banner {
-      display: none;
-      margin-top: -6px;
-      margin-bottom: 14px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: rgba(127, 29, 29, 0.56);
-      border: 1px solid rgba(248, 113, 113, 0.52);
-      color: #fee2e2;
-      font-size: 11.5px;
-      font-weight: 700;
-      line-height: 1.45;
-      text-align: center;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.78);
     }
 
     /* CARD TRANSPARAN & TANPA BLUR BERAT (RINGAN GPU) */
@@ -610,18 +590,6 @@
       transform: scale(0.96);
     }
 
-    .btn-special-menu.is-nav-locked {
-      border-color: rgba(248, 113, 113, 0.55);
-      background: linear-gradient(145deg, rgba(127, 29, 29, 0.72) 0%, rgba(15, 23, 42, 0.9) 100%);
-      color: #fecaca;
-      opacity: 0.86;
-      cursor: not-allowed;
-    }
-
-    .btn-special-menu.is-nav-locked:active {
-      transform: none;
-    }
-
     .btn-special-menu svg {
       width: 16px;
       height: 16px;
@@ -629,28 +597,10 @@
       color: #34d399;
     }
 
-    .btn-special-menu.is-nav-locked svg {
-      color: #fca5a5;
-    }
-
     .btn-special-menu .menu-chevron {
       width: 14px;
       height: 14px;
       transition: transform 0.18s ease;
-    }
-
-    .btn-special-menu .menu-lock-icon {
-      display: none;
-      width: 14px;
-      height: 14px;
-    }
-
-    .btn-special-menu.is-nav-locked .menu-chevron {
-      display: none;
-    }
-
-    .btn-special-menu.is-nav-locked .menu-lock-icon {
-      display: inline-block;
     }
 
     .special-menu-wrapper.open .btn-special-menu .menu-chevron {
@@ -864,7 +814,6 @@
       class="btn-special-menu"
       aria-haspopup="true"
       aria-expanded="false"
-      aria-disabled="false"
       aria-controls="specialDropdown"
       onclick="toggleSpecialMenu(event)"
     >
@@ -874,10 +823,6 @@
       <span>MENU</span>
       <svg class="menu-chevron" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-      </svg>
-      <svg class="menu-lock-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2.1" fill="none" />
-        <path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none" />
       </svg>
     </button>
     <div id="specialDropdown" class="special-dropdown" role="menu"></div>
@@ -907,8 +852,6 @@
 
     <h1 id="mainTitle">ABSENSI PIC</h1>
     <div class="subtitle">TELKOMSEL • NOP MALANG</div>
-
-    <div id="navLockBanner" class="nav-lock-banner" role="status" aria-live="polite"></div>
 
     <div class="card">
       <div id="labelPic" class="label">NAMA PIC</div>
@@ -1079,15 +1022,6 @@
     const DEVELOPER_NAMES = ["andreana yp", "hendra catur"];
 
     // =========================================================================
-    // ATURAN PEMBATASAN MENU CHECK-IN (CLIENT-SIDE, FULL DAY SENIN - MINGGU)
-    // =========================================================================
-    const PRIO_ACCOUNTS = ["andreana yp", "hendra catur"];
-    const LATE_HOUR_LIMIT = 10;    // 10:00 masih aman, 10:01 ke atas dikunci sampai ganti hari
-    const LATE_MINUTE_LIMIT = 0;
-    const MISS_DAYS_TRIGGER = 2;   // 2 hari penuh tidak check-in (Senin-Minggu)
-    const MISS_LOCK_DAYS = 3;      // Durasi kunci jika bolong 2 hari penuh
-
-    // =========================================================================
     // KONFIGURASI MENU DROPDOWN KHUSUS (HANYA 4 AKUN BERIKUT)
     // =========================================================================
     const SPECIAL_MENU_ACCOUNTS = [
@@ -1188,7 +1122,6 @@
 
     let siteClassById = {};
     let serverClockOffsetMs = 0;
-    let currentNavLockState = { locked: false, reason: "", until: "" };
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -1211,191 +1144,16 @@
         const serverMs = Date.parse(dateHeader);
         if (!Number.isNaN(serverMs)) {
           serverClockOffsetMs = serverMs - Date.now();
-          if (appState.isDailyCheckedIn) {
-            applyNavVisibility(getActivePicName());
-          }
         }
       } catch (e) {}
-    }
-
-    function toWibDateStr(dateObj) {
-      const dt = dateObj instanceof Date ? dateObj : getEffectiveNow();
-      try {
-        const parts = new Intl.DateTimeFormat("en-US", {
-          timeZone: "Asia/Jakarta",
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit"
-        }).formatToParts(dt);
-        const y = (parts.find(p => p.type === "year") || {}).value;
-        const m = (parts.find(p => p.type === "month") || {}).value;
-        const d = (parts.find(p => p.type === "day") || {}).value;
-        if (y && m && d) return y + "-" + m + "-" + d;
-      } catch (e) {}
-      const y = dt.getFullYear();
-      const m = String(dt.getMonth() + 1).padStart(2, "0");
-      const d = String(dt.getDate()).padStart(2, "0");
-      return y + "-" + m + "-" + d;
-    }
-
-    function parseDateStrToUtcMs(str) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(str || ""))) return null;
-      const parts = str.split("-").map(Number);
-      return Date.UTC(parts[0], parts[1] - 1, parts[2]);
-    }
-
-    function diffDaysStr(fromStr, toStr) {
-      const a = parseDateStrToUtcMs(fromStr);
-      const b = parseDateStrToUtcMs(toStr);
-      if (a === null || b === null) return 0;
-      return Math.round((b - a) / 86400000);
-    }
-
-    function addDaysStr(dateStr, days) {
-      const baseMs = parseDateStrToUtcMs(dateStr);
-      const fallbackMs = parseDateStrToUtcMs(toWibDateStr(getEffectiveNow()));
-      const d = new Date((baseMs !== null ? baseMs : fallbackMs) + (days * 86400000));
-      const y = d.getUTCFullYear();
-      const m = String(d.getUTCMonth() + 1).padStart(2, "0");
-      const day = String(d.getUTCDate()).padStart(2, "0");
-      return y + "-" + m + "-" + day;
-    }
-
-    function formatDateId(dateStr) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || ""))) return String(dateStr || "-");
-      const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-      const parts = dateStr.split("-").map(Number);
-      return parts[2] + " " + (months[parts[1] - 1] || "") + " " + parts[0];
-    }
-
-    function parseCheckInMinutes(statusText) {
-      // Mendukung format "Hadir (10:15)" atau "Hadir (10.15)"
-      const match = String(statusText || "").match(/(\d{1,2})[:.](\d{2})/);
-      if (!match) return null;
-      const h = parseInt(match[1], 10);
-      const m = parseInt(match[2], 10);
-      if (Number.isNaN(h) || Number.isNaN(m) || h < 0 || h > 23 || m < 0 || m > 59) return null;
-      return (h * 60) + m;
-    }
-
-    function isPrioAccount(name) {
-      return PRIO_ACCOUNTS.includes(String(name || "").trim().toLowerCase());
-    }
-
-    function getNavPenaltyKey(picName) {
-      return "nav_penalty_" + String(picName || "").trim().toLowerCase();
-    }
-
-    function readPenaltyData(picName) {
-      try {
-        return JSON.parse(localStorage.getItem(getNavPenaltyKey(picName)) || "{}");
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function savePenaltyData(picName, data) {
-      try {
-        localStorage.setItem(getNavPenaltyKey(picName), JSON.stringify(data));
-      } catch (e) {}
-    }
-
-    function evaluateNavLock(picName, isDailyCheckedIn, statusText) {
-      if (isPrioAccount(picName)) {
-        return { locked: false, reason: "", until: "" };
-      }
-
-      const todayStr = toWibDateStr(getEffectiveNow());
-      const data = readPenaltyData(picName);
-      let lockedUntil = String(data.lockedUntil || ""); // tanggal boleh dibuka lagi (eksklusif)
-      let lockReason = String(data.lockReason || "");
-      let changed = false;
-
-      if (isDailyCheckedIn) {
-        let triggeredMiss = false;
-
-        // 1. Cek bolong check-in >= 2 hari penuh (full kalender Senin-Minggu, selisih >= 3 hari)
-        if (data.lastCheckInDate && data.lastCheckInDate !== todayStr) {
-          const gap = diffDaysStr(data.lastCheckInDate, todayStr);
-          if (gap >= (MISS_DAYS_TRIGGER + 1)) {
-            triggeredMiss = true;
-            const until3Days = addDaysStr(todayStr, MISS_LOCK_DAYS);
-            if (!lockedUntil || until3Days > lockedUntil) {
-              lockedUntil = until3Days;
-              lockReason = "Tidak check-in 2 hari";
-            } else if (until3Days === lockedUntil && !lockReason.includes("Tidak check-in 2 hari")) {
-              lockReason = "Tidak check-in 2 hari";
-            }
-            changed = true;
-          }
-        }
-
-        // 2. Cek check-in di atas jam 10:00 (dikunci sampai ganti hari)
-        const checkInMins = parseCheckInMinutes(statusText);
-        const limitMins = (LATE_HOUR_LIMIT * 60) + LATE_MINUTE_LIMIT;
-        if (checkInMins !== null && checkInMins > limitMins && data.lastEvaluatedLateDate !== todayStr) {
-          const untilTomorrow = addDaysStr(todayStr, 1);
-          if (!lockedUntil || untilTomorrow > lockedUntil) {
-            lockedUntil = untilTomorrow;
-            lockReason = "Check-in di atas jam 10:00";
-          } else if (triggeredMiss && untilTomorrow <= lockedUntil) {
-            lockReason = "Tidak check-in 2 hari & check-in di atas jam 10:00";
-          }
-          data.lastEvaluatedLateDate = todayStr;
-          changed = true;
-        }
-
-        if (data.lastCheckInDate !== todayStr) {
-          data.lastCheckInDate = todayStr;
-          changed = true;
-        }
-      }
-
-      // Buka kunci otomatis saat tanggal WIB sudah mencapai/melewati batas
-      if (lockedUntil && todayStr >= lockedUntil) {
-        lockedUntil = "";
-        lockReason = "";
-        changed = true;
-      }
-
-      if (changed) {
-        data.lockedUntil = lockedUntil;
-        data.lockReason = lockReason;
-        savePenaltyData(picName, data);
-      }
-
-      return {
-        locked: Boolean(lockedUntil && todayStr < lockedUntil),
-        reason: lockReason,
-        until: lockedUntil
-      };
-    }
-
-    function showNavLockedToast() {
-      if (!currentNavLockState || !currentNavLockState.locked) return;
-      const untilTxt = formatDateId(currentNavLockState.until);
-      const reasonTxt = currentNavLockState.reason ? (" • " + currentNavLockState.reason) : "";
-      showToast("Menu dinonaktifkan s/d " + untilTxt + reasonTxt);
-    }
-
-    function guardNavAccess() {
-      if (currentNavLockState && currentNavLockState.locked) {
-        showNavLockedToast();
-        return false;
-      }
-      return true;
     }
 
     function applyNavVisibility(picName) {
       const topNavButtons = document.getElementById("topNavButtons");
       const specialMenuWrapper = document.getElementById("specialMenuWrapper");
-      const btnSpecialMenu = document.getElementById("btnSpecialMenu");
-      const navLockBanner = document.getElementById("navLockBanner");
 
       const canAccessBase = Boolean(appState.isDailyCheckedIn && supportsHtmlNavigation());
       const isSpecial = isSpecialMenuAccount(picName);
-      currentNavLockState = evaluateNavLock(picName, appState.isDailyCheckedIn, appState.statusText);
-      const isNavLocked = Boolean(canAccessBase && currentNavLockState.locked);
 
       if (!canAccessBase) {
         if (topNavButtons) topNavButtons.style.display = "none";
@@ -1403,22 +1161,11 @@
           specialMenuWrapper.style.display = "none";
           closeSpecialMenu();
         }
-        if (btnSpecialMenu) {
-          btnSpecialMenu.classList.remove("is-nav-locked");
-          btnSpecialMenu.setAttribute("aria-disabled", "false");
-        }
-        if (navLockBanner) {
-          navLockBanner.style.display = "none";
-          navLockBanner.textContent = "";
-        }
-        document.body.classList.remove("nav-cards-hidden");
         return;
       }
 
       if (isSpecial) {
-        // Andreana & Hendra: selalu aktif. Kurniawan & Gani: tetap muncul tapi nonaktif saat kena aturan.
         if (topNavButtons) topNavButtons.style.display = "none";
-        document.body.classList.remove("nav-cards-hidden");
 
         if (specialMenuWrapper) {
           const dropdownEl = document.getElementById("specialDropdown");
@@ -1427,40 +1174,13 @@
           }
           specialMenuWrapper.style.display = "block";
         }
-        if (btnSpecialMenu) {
-          btnSpecialMenu.classList.toggle("is-nav-locked", isNavLocked);
-          btnSpecialMenu.setAttribute("aria-disabled", isNavLocked ? "true" : "false");
-        }
-        if (isNavLocked) {
-          closeSpecialMenu();
-        }
       } else {
-        // Team reguler: 4 card atas disembunyikan saat kena aturan.
         if (specialMenuWrapper) {
           specialMenuWrapper.style.display = "none";
           closeSpecialMenu();
         }
-        if (btnSpecialMenu) {
-          btnSpecialMenu.classList.remove("is-nav-locked");
-          btnSpecialMenu.setAttribute("aria-disabled", "false");
-        }
         if (topNavButtons) {
-          topNavButtons.style.display = isNavLocked ? "none" : "grid";
-        }
-        document.body.classList.toggle("nav-cards-hidden", isNavLocked);
-      }
-
-      if (navLockBanner) {
-        if (isNavLocked) {
-          const untilLabel = formatDateId(currentNavLockState.until);
-          const reasonLabel = currentNavLockState.reason ? (" (" + currentNavLockState.reason + ")") : "";
-          navLockBanner.textContent = isSpecial
-            ? ("🔒 Tombol MENU tidak dapat digunakan sampai " + untilLabel + reasonLabel + ".")
-            : ("🔒 Fitur VSWR, DATEK, Check Volt & ALARM ACT disembunyikan sampai " + untilLabel + reasonLabel + ".");
-          navLockBanner.style.display = "block";
-        } else {
-          navLockBanner.style.display = "none";
-          navLockBanner.textContent = "";
+          topNavButtons.style.display = "grid";
         }
       }
     }
@@ -1472,7 +1192,6 @@
     }
 
     function openVswrFromWeb() {
-      if (!guardNavAccess()) return;
       if (window.AndroidBridge && typeof window.AndroidBridge.openVswrPage === "function") {
         window.AndroidBridge.openVswrPage();
         return;
@@ -1485,7 +1204,6 @@
     }
 
     function openDatekFromWeb() {
-      if (!guardNavAccess()) return;
       if (window.AndroidBridge) {
         window.location.href = DATEK_URL;
         return;
@@ -1494,7 +1212,6 @@
     }
 
     function openVoltFromWeb() {
-      if (!guardNavAccess()) return;
       if (window.AndroidBridge) {
         window.location.href = VOLT_URL;
         return;
@@ -1503,7 +1220,6 @@
     }
 
     function openAlarmActFromWeb() {
-      if (!guardNavAccess()) return;
       if (window.AndroidBridge) {
         window.location.href = ALARM_ACT_URL;
         return;
@@ -1556,10 +1272,6 @@
 
     function toggleSpecialMenu(e) {
       if (e) e.stopPropagation();
-      if (!guardNavAccess()) {
-        closeSpecialMenu();
-        return;
-      }
       const wrapper = document.getElementById("specialMenuWrapper");
       const btn = document.getElementById("btnSpecialMenu");
       if (!wrapper || !btn) return;
@@ -1577,7 +1289,6 @@
     }
 
     function openSpecialMenuUrl(label, url) {
-      if (!guardNavAccess()) return;
       const targetUrl = String(url || "").trim();
       if (!targetUrl) {
         showToast(label + " masih On Going Progress.");
@@ -2066,7 +1777,6 @@
         footerNote.textContent = "Tekan SUBMIT untuk update Site ID & Status. Tekan SELESAI untuk menghapus keduanya saat tugas beres.";
       } else {
         document.body.classList.remove("checked-in");
-        document.body.classList.remove("nav-cards-hidden");
         mainTitle.textContent = "ABSENSI PIC";
         checkInSection.style.display = "block";
         trackerSection.style.display = "none";
@@ -2442,18 +2152,6 @@
         closeSpecialMenu();
       }
     });
-
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && appState.isDailyCheckedIn) {
-        applyNavVisibility(getActivePicName());
-      }
-    });
-
-    setInterval(() => {
-      if (appState.isDailyCheckedIn) {
-        applyNavVisibility(getActivePicName());
-      }
-    }, 60000);
 
     window.addEventListener("DOMContentLoaded", () => {
       renderSpecialDropdownItems();
